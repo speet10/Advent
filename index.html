@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Célvadászat">
+<meta name="theme-color" content="#0f2419">
+<title>Adventi célvadászat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: meleg, játékos karácsonyi este gyerekeknek, kivetítve a falra
+   IDEA: régi fa adventi naptár + vásári céllövölde
+   PICTURE: maga a játéktér – két figura a színpadon, 24 céltábla-ajtó
+   COLOUR and TYPE: fenyőzöld alap, meggypiros, arany, krém; KÉK SZÍN SEHOL (az a lövedéké). Mountains of Christmas + Nunito
+   LAYOUT: teljes képernyő, vékony fejléc, a játéktér kitölti a többit */
+:root{--pine:#0f2419;--pine2:#1c3d2b;--red:#c8102e;--red2:#8e0b20;--gold:#f2c14e;--cream:#fff4e0;--ink:#2a1a10;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 0%,#24503a 0,var(--pine) 60%,#09170f 100%);color:var(--cream);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1.5px,transparent 2px);background-size:90px 90px,150px 150px;background-position:10px 20px,60px 80px}
+.view{position:fixed;inset:0;display:none;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.view.on{display:flex}
+h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.05;margin:0;color:var(--gold);text-shadow:0 3px 0 var(--red2);text-wrap:balance}
+h1{font-size:clamp(36px,7vw,64px)}h2{font-size:clamp(26px,4.5vw,40px)}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar .sp{flex:1}
+.pill{font-weight:800;background:#0006;border:1px solid #f2c14e55;border-radius:99px;padding:6px 14px;white-space:nowrap}
+button,.btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--red);color:var(--cream);box-shadow:0 3px 0 var(--red2);cursor:pointer}
+button.alt{background:#ffffff1a;box-shadow:none;border:1px solid #fff3}
+button.gold{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #a87b1a}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:active{transform:translateY(2px);box-shadow:none}
+.camdot{display:inline-flex;align-items:center;gap:6px}.camdot::before{content:"";width:10px;height:10px;border-radius:50%;background:#777}
+.camdot.live::before{background:#3ccf6e;box-shadow:0 0 0 0 #3ccf6e;animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px #3ccf6e00}}
+/* home */
+#v-home{justify-content:center;align-items:center;text-align:center;gap:18px}
+#v-home p{max-width:560px;margin:0;opacity:.9}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:min(720px,100%)}
+.menu button{font-size:19px;min-height:64px}
+.warn{background:#c8102e33;border:1px solid #c8102e88;border-radius:12px;padding:10px 14px;font-size:14px;max-width:620px}
+/* warmup */
+.stage{flex:1;position:relative;display:flex;justify-content:space-evenly;align-items:flex-end;border-radius:20px;overflow:hidden;padding:0 8% 3%;background:linear-gradient(#0000 78%,#5a3a1e 78%,#3b2412),radial-gradient(60% 70% at 50% 30%,#fff4e022,#0000)}
+.stage::before,.stage::after{content:"";position:absolute;top:0;bottom:22%;width:9%;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--red2) 14px 22px);border-radius:0 0 40% 0}
+.stage::before{left:0}.stage::after{right:0;transform:scaleX(-1)}
+.who{position:relative;height:88%;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.who svg{height:calc(100% - 34px);width:auto;transform-origin:50% 96%;transition:transform .7s cubic-bezier(.5,-0.4,.6,1.4),opacity .7s}
+.who.down svg{transform:rotate(-82deg) translateX(-10%);opacity:.55}
+.who span{font-weight:900;font-size:clamp(16px,2.4vw,24px)}
+.who .ok{position:absolute;top:20%;left:50%;transform:translateX(-50%) rotate(-8deg);background:var(--gold);color:var(--ink);font-weight:900;padding:6px 16px;border-radius:10px;display:none;font-size:clamp(18px,3vw,30px)}
+.who.down .ok{display:block}
+/* advent */
+#grid{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:clamp(4px,1vw,12px)}
+@media (orientation:portrait){#grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr))}}
+.tg{container-type:size;display:grid;place-items:center;cursor:pointer}
+.face{--d:min(94cqw,94cqh);width:var(--d);height:var(--d);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle closest-side,#fff4e0 0 38%,#c8102e 39% 47%,#fff4e0 48% 59%,#c8102e 60% 67%,#fff4e0 68% 80%,#f2c14e 81% 100%);box-shadow:0 calc(var(--d)*.03) 0 #8e0b20,0 calc(var(--d)*.06) calc(var(--d)*.08) #0009;transition:transform .3s}
+.face b{font:900 calc(var(--d)*.27)/1 Nunito,sans-serif;color:var(--ink)}
+.tg.open .face{background:radial-gradient(circle closest-side,#2f6b45 0 84%,#f2c14e 85% 100%)}
+.tg.open b{font-size:calc(var(--d)*.15);color:var(--gold)}
+.face i{font-style:normal;font-weight:800;font-size:calc(var(--d)*.105);line-height:1.1;color:var(--cream);padding:0 14%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tg.hit .face{transform:scale(1.15)}
+/* reveal */
+#reveal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#09170fe6;padding:20px}
+#reveal[hidden]{display:none}
+.rbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:900px}
+.rbox svg{width:clamp(110px,20vmin,190px);height:auto}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,32px) clamp(20px,5vw,56px);box-shadow:0 8px 0 var(--gold),0 20px 50px #000a}
+.card small{display:block;font:700 clamp(22px,4vw,36px) 'Mountains of Christmas',cursive;color:var(--red)}
+.card strong{display:block;font:900 clamp(30px,7vw,72px)/1.05 Nunito,sans-serif;text-wrap:balance}
+.rbox p{opacity:.7;margin:6px 0 0}
+#reveal.go .lid{animation:lid .8s cubic-bezier(.3,1.6,.6,1) both}
+#reveal.go .card{animation:rise .6s .45s both}
+@keyframes lid{to{transform:translate(18px,-46px) rotate(24deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.8)}}
+/* fx */
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
+.spark{position:fixed;z-index:40;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:5px solid var(--gold);pointer-events:none;animation:spark .7s ease-out forwards}
+@keyframes spark{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;background:var(--cream);color:var(--ink);font-weight:800;padding:12px 20px;border-radius:14px;max-width:90vw;text-align:center;box-shadow:0 8px 24px #0008}
+#toast[hidden]{display:none}
+#fab{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;padding:0;border-radius:50%;background:#0007;box-shadow:none;border:1px solid #fff3;display:grid;place-items:center;opacity:.55}
+#fab[hidden]{display:none}
+/* settings */
+#v-settings{background:var(--cream);color:var(--ink);overflow-y:auto;display:none;gap:0}
+#v-settings.on{display:block}
+#v-settings h2{color:var(--red);text-shadow:none}
+#v-settings section{max-width:760px;margin:0 auto;padding:18px 0;border-bottom:1px solid #2a1a1022}
+#v-settings h3{margin:0 0 10px;font-size:20px}
+#v-settings p{margin:6px 0;font-size:15px}
+#v-settings button.alt{background:#2a1a100d;color:var(--ink);border-color:#2a1a1033}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
+label.chk input{width:22px;height:22px;accent-color:var(--red)}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.gifts label{display:flex;align-items:center;gap:8px;font-weight:900}
+.gifts label span{width:2.2em;text-align:right;color:var(--red)}
+input[type=text],textarea,select{font:16px Nunito,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2a1a1040;background:#fff;color:var(--ink)}
+.gifts input.done{background:#e9f3ea}
+textarea{min-height:120px;user-select:text;-webkit-user-select:text}
+input[type=text]{user-select:text;-webkit-user-select:text}
+.sl{display:grid;grid-template-columns:10em minmax(0,1fr) 4em;gap:10px;align-items:center;font-weight:700}
+.sl input{accent-color:var(--red);width:100%}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
+/* calibration */
+#v-calib{background:#000;padding:0;border:10px solid var(--gold)}
+#vid{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+#vid.big{position:absolute;inset:0;width:100%;height:100%;opacity:1;object-fit:contain;z-index:1}
+#calcv{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.calui{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(#0000,#000c 30%);display:flex;flex-direction:column;gap:8px}
+#calmsg{font-weight:800;font-size:17px;text-shadow:0 1px 3px #000}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:600px){.sl{grid-template-columns:7em minmax(0,1fr) 3.5em}}
+</style>
+</head>
+<body>
+<video id="vid" playsinline muted autoplay></video>
+
+<div class="view on" id="v-home">
+  <h1>Adventi célvadászat</h1>
+  <p>Előbb a Diótörő és az Egérkirály, aztán 24 céltábla-ajtó. Minden találat egy meglepetést rejt.</p>
+  <div class="menu">
+    <button class="gold" data-go="warm">Bemelegítés</button>
+    <button data-go="advent">Adventi játék</button>
+    <button class="alt" data-go="calib">Kamera beállítása</button>
+    <button class="alt" data-go="settings">Ajándékok és beállítások</button>
+  </div>
+  <button class="alt" id="fs">Teljes képernyő</button>
+  <div class="warn" id="envwarn" hidden></div>
+</div>
+
+<div class="view" id="v-warm">
+  <div class="bar"><h2>Bemelegítés</h2><span class="sp"></span><span class="pill camdot">Kamera</span><span class="pill" id="wcount"></span><button class="alt" id="wreset">Újrakezdés</button><button class="gold" id="wdone" data-go="advent" hidden>Jöhet a 24 ajtó</button></div>
+  <div class="stage">
+    <div class="who" data-target="w0">
+      <svg viewBox="0 0 120 240" aria-hidden="true">
+        <ellipse cx="60" cy="234" rx="44" ry="6" fill="#000" opacity=".4"/>
+        <rect x="16" y="116" width="15" height="52" rx="7" fill="#c8102e"/><rect x="89" y="116" width="15" height="52" rx="7" fill="#c8102e"/>
+        <circle cx="23" cy="170" r="7" fill="#f6c9a0"/><circle cx="97" cy="170" r="7" fill="#f6c9a0"/>
+        <rect x="38" y="172" width="18" height="44" fill="#fff4e0"/><rect x="64" y="172" width="18" height="44" fill="#fff4e0"/>
+        <rect x="34" y="206" width="25" height="24" rx="5" fill="#1b1b1b"/><rect x="61" y="206" width="25" height="24" rx="5" fill="#1b1b1b"/>
+        <rect x="30" y="110" width="60" height="64" rx="10" fill="#c8102e"/>
+        <path d="M33 114l54 50M87 114l-54 50" stroke="#fff4e0" stroke-width="6"/>
+        <circle cx="60" cy="126" r="3.5" fill="#f2c14e"/><circle cx="60" cy="139" r="3.5" fill="#f2c14e"/><circle cx="60" cy="152" r="3.5" fill="#f2c14e"/>
+        <rect x="30" y="160" width="60" height="9" fill="#1b1b1b"/><rect x="54" y="159" width="12" height="11" rx="2" fill="#f2c14e"/>
+        <rect x="20" y="108" width="20" height="9" rx="4" fill="#f2c14e"/><rect x="80" y="108" width="20" height="9" rx="4" fill="#f2c14e"/>
+        <rect x="36" y="60" width="48" height="50" rx="8" fill="#f6c9a0"/>
+        <path d="M40 72h14M66 72h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="48" cy="80" r="4.5" fill="#1b1b1b"/><circle cx="72" cy="80" r="4.5" fill="#1b1b1b"/><circle cx="49.5" cy="78.5" r="1.4" fill="#fff"/><circle cx="73.5" cy="78.5" r="1.4" fill="#fff"/>
+        <circle cx="42" cy="91" r="5" fill="#e88a7a" opacity=".7"/><circle cx="78" cy="91" r="5" fill="#e88a7a" opacity=".7"/>
+        <path d="M60 82l4 9h-8z" fill="#e8a882"/>
+        <path d="M34 98q26 40 52 0v8q-26 30-52 0z" fill="#fff"/>
+        <path d="M40 94q20-10 40 0q-6 8-20 5q-14 3-20-5z" fill="#fff"/>
+        <rect x="50" y="100" width="20" height="5" rx="2" fill="#8e0b20"/>
+        <rect x="32" y="8" width="56" height="56" rx="6" fill="#1b1b1b"/>
+        <rect x="32" y="50" width="56" height="10" fill="#f2c14e"/>
+        <path d="M60 16l7 14h-14z" fill="#f2c14e"/>
+        <path d="M84 12c8-12 22-4 14 10-3-7-8-9-14-6z" fill="#c8102e"/>
+      </svg>
+      <div class="ok">Talált!</div>
+      <span>Diótörő</span>
+    </div>
+    <div class="who" data-target="w1">
+      <svg viewBox="0 0 140 240" aria-hidden="true">
+        <ellipse cx="70" cy="234" rx="50" ry="6" fill="#000" opacity=".4"/>
+        <path d="M104 214q34 4 26-30q-6-20 4-34" stroke="#c9a7a0" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M34 112q36-14 72 0l12 110H22z" fill="#c8102e"/>
+        <path d="M34 112q36-14 72 0l-6 10q-30-10-60 0z" fill="#fff4e0"/>
+        <ellipse cx="70" cy="168" rx="30" ry="48" fill="#8f8a84"/>
+        <ellipse cx="70" cy="176" rx="18" ry="32" fill="#e9e1d6"/>
+        <path d="M44 130l52 56" stroke="#f2c14e" stroke-width="7"/>
+        <rect x="50" y="210" width="16" height="18" rx="6" fill="#6f6a65"/><rect x="74" y="210" width="16" height="18" rx="6" fill="#6f6a65"/>
+        <path d="M96 150l30-46" stroke="#d9d4cc" stroke-width="5" stroke-linecap="round"/><path d="M90 154l14 6" stroke="#f2c14e" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="40" cy="58" r="22" fill="#8f8a84"/><circle cx="40" cy="58" r="13" fill="#e8a8a8"/>
+        <circle cx="100" cy="58" r="22" fill="#8f8a84"/><circle cx="100" cy="58" r="13" fill="#e8a8a8"/>
+        <ellipse cx="70" cy="86" rx="32" ry="30" fill="#9b968f"/>
+        <path d="M58 100q12 16 24 0" fill="#e9e1d6"/>
+        <circle cx="58" cy="80" r="5" fill="#1b1b1b"/><circle cx="82" cy="80" r="5" fill="#1b1b1b"/><circle cx="59.5" cy="78.5" r="1.6" fill="#fff"/><circle cx="83.5" cy="78.5" r="1.6" fill="#fff"/>
+        <path d="M54 72l9 3M86 72l-9 3" stroke="#3a2e28" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="70" cy="96" rx="6" ry="4.5" fill="#e07a7a"/>
+        <path d="M60 98l-22-4M60 101l-22 3M80 98l22-4M80 101l22 3" stroke="#3a2e28" stroke-width="1.5"/>
+        <path d="M46 60l4-26 10 12 10-18 10 18 10-12 4 26z" fill="#f2c14e"/>
+        <rect x="46" y="56" width="48" height="8" rx="2" fill="#d8a32e"/>
+        <circle cx="70" cy="46" r="4" fill="#c8102e"/><circle cx="55" cy="51" r="3" fill="#c8102e"/><circle cx="85" cy="51" r="3" fill="#c8102e"/>
+      </svg>
+      <div class="ok">Talált!</div>
+      <span>Egérkirály</span>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v-advent">
+  <div class="bar"><h2>Adventi célvadászat</h2><span class="sp"></span><span class="pill camdot">Kamera</span><span class="pill" id="acount"></span></div>
+  <div id="grid"></div>
+</div>
+
+<div class="view" id="v-settings">
+  <section><div class="bar"><h2>Beállítások</h2><span class="sp"></span><button class="gold" data-go="home">Kész</button></div></section>
+  <section>
+    <h3>Kamerás találatfelismerés</h3>
+    <p id="camstat"></p>
+    <div class="row"><button id="camon">Kamera indítása</button><button class="alt" id="camoff">Leállítás</button><button class="alt" data-go="calib">Kalibrálás</button></div>
+    <div class="sl"><span>Min. folt méret</span><input type="range" id="s-min" min="2" max="40" step="1"><output id="o-min"></output></div>
+    <div class="sl"><span>Tartási idő</span><input type="range" id="s-per" min="120" max="1200" step="20"><output id="o-per"></output></div>
+    <div class="sl"><span>Szín telítettség</span><input type="range" id="s-sat" min="0.15" max="0.9" step="0.01"><output id="o-sat"></output></div>
+    <div class="sl"><span>Árnyalat (fok)</span><span id="o-hue"></span><span></span></div>
+    <p>Kisebb folt és rövidebb tartási idő: érzékenyebb, de több téves találat. A színt a kalibrálásnál a lövedékre koppintva lehet beállítani.</p>
+  </section>
+  <section>
+    <h3>Ajándékok</h3>
+    <p>Mentés automatikus. A zöld mezők ajtaja már nyitva van.</p>
+    <div class="gifts" id="gifts"></div>
+    <p style="margin-top:14px"><b>Teljes lista beillesztése</b> – soronként egy ajándék, a sorszám elhagyható:</p>
+    <textarea id="paste" placeholder="1. Arcmaszk&#10;2. ..."></textarea>
+    <div class="row"><button id="doPaste">Lista betöltése</button><button class="alt" id="copyList">Lista másolása</button></div>
+  </section>
+  <section>
+    <h3>Játék</h3>
+    <label class="chk"><input type="checkbox" id="o-daily">Napi zár: csak a mai és korábbi napok ajtaja nyílik</label>
+    <label class="chk"><input type="checkbox" id="o-tap">Érintéses találat is (tartalék, ha a kamera nem lát)</label>
+    <label class="chk"><input type="checkbox" id="o-shuffle">Számok összekeverve, mint egy igazi naptáron</label>
+    <label class="chk"><input type="checkbox" id="o-sound">Hangok</label>
+    <div class="row"><span style="font-weight:700">Ajándékkártya bezárása:</span><select id="o-auto" style="width:auto"><option value="0">koppintásra</option><option value="8">8 mp után</option><option value="12">12 mp után</option><option value="20">20 mp után</option></select></div>
+    <div class="row"><button class="alt" id="reshuffle">Számok újrakeverése</button><button class="alt" id="resetWarm">Bemelegítés újra</button><button class="alt" id="resetAdv">Minden ajtó lezárása</button></div>
+  </section>
+  <section>
+    <h3>Így állítsd be</h3>
+    <ol class="help">
+      <li>Az oldalt HTTPS-címről nyisd meg Safariban – csak így kapja meg a kamerát.</li>
+      <li>Megosztás › Főképernyőhöz adás, majd onnan indítva teljes képernyős lesz.</li>
+      <li>Vezérlőközpont › Képernyőtükrözés › Magcubic. A telefont fektesd le (fekvő mód).</li>
+      <li>A telefont állványon a projektor mellé tedd, a hátsó kamera nézzen a vetített képre.</li>
+      <li>Kalibrálás: koppints a vetített kép 4 sarkára, aztán a falra tapadt kék lövedékre.</li>
+      <li>Tesztlövés: arany kör jelzi, hova érzékelte a találatot. Égjen a szobában lámpa.</li>
+    </ol>
+  </section>
+</div>
+
+<div class="view" id="v-calib">
+  <canvas id="calcv"></canvas>
+  <div class="calui">
+    <div id="calmsg"></div>
+    <div class="row"><button id="c-corners">Sarkok újra</button><button class="alt" id="c-color">Lövedék színe</button><button class="alt" id="c-dbg">Felismerés mutatása</button><span style="flex:1"></span><button class="gold" id="c-done">Kész</button></div>
+  </div>
+</div>
+
+<div id="reveal" hidden><div class="rbox">
+  <svg viewBox="0 0 120 110" aria-hidden="true"><rect x="16" y="44" width="88" height="62" rx="6" fill="#c8102e"/><rect x="54" y="44" width="12" height="62" fill="#f2c14e"/><g class="lid"><rect x="8" y="30" width="104" height="18" rx="5" fill="#e0213f"/><rect x="54" y="30" width="12" height="18" fill="#f2c14e"/><path d="M60 30q-24-26-30-8q-2 8 30 8q32 0 30-8q-6-18-30 8" fill="#f2c14e"/></g></svg>
+  <div class="card"><small id="rday"></small><strong id="rgift"></strong></div>
+  <p>Koppints a bezáráshoz</p>
+</div></div>
+<canvas id="confetti"></canvas>
+<div id="toast" hidden></div>
+<button id="fab" aria-label="Menü"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff4e0" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS='advent-celvadaszat-v1';
+const DEF={gifts:Array.from({length:24},(_,i)=>`${i+1}. meglepetés`),opened:{},warm:[false,false],order:null,
+  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true},
+  cam:{corners:null,hMin:190,hMax:255,sMin:.4,vMin:.16,minPx:4,persist:350}};
+let S=null;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
+S.opt=Object.assign({},DEF.opt,S.opt);S.cam=Object.assign({},DEF.cam,S.cam);
+if(!Array.isArray(S.gifts)||S.gifts.length!==24)S.gifts=DEF.gifts.slice();
+if(!Array.isArray(S.warm))S.warm=[false,false];
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
+const shuffle=()=>{const a=Array.from({length:24},(_,i)=>i+1);for(let i=23;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+if(!Array.isArray(S.order)||S.order.length!==24)S.order=shuffle();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const az=n=>(n===1||n===5)?'Az':'A';
+
+/* ---------- views ---------- */
+let view='home';
+function show(v){
+  view=v;
+  $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  $('#fab').hidden=(v==='settings'||v==='calib'||v==='home');
+  if(v==='warm')renderWarm();
+  if(v==='advent')renderGrid();
+  if(v==='settings')renderSettings();
+  if(v==='calib')calibOpen();else $('#vid').classList.remove('big');
+  if(v==='warm'||v==='advent'){wake();if(S.cam.corners&&!stream)camStart()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go)});
+$('#fab').addEventListener('click',()=>show('home'));
+
+/* ---------- audio ---------- */
+let ac=null;
+function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac}
+function tone(f,t0,d,type,g){const a=audio();if(!a||!S.opt.sound)return;const o=a.createOscillator(),v=a.createGain(),t=a.currentTime+t0;o.type=type||'triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.18,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+const sndHit=()=>{tone(660,0,.14,'square',.07);tone(990,.06,.25)};
+const sndWin=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.32));
+const sndNo=()=>tone(196,0,.3,'sawtooth',.06);
+document.addEventListener('pointerdown',audio);
+
+/* ---------- wake lock / fullscreen ---------- */
+let wl=null;
+async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(view==='warm'||view==='advent'))wake()});
+$('#fs').addEventListener('click',()=>{
+  const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(navigator.standalone){toast('Már teljes képernyős módban fut.');return}
+  if(f){try{const p=f.call(d);if(p&&p.catch)p.catch(()=>toast('iPhone-on: Megosztás › Főképernyőhöz adás, és onnan indítsd.'))}catch(e){toast('iPhone-on: Megosztás › Főképernyőhöz adás, és onnan indítsd.')}}
+  else toast('iPhone-on: Megosztás › Főképernyőhöz adás, és onnan indítsd.');
+});
+(()=>{const w=[];let framed=false;try{framed=window.top!==window}catch(e){framed=true}
+  if(framed)w.push('Előnézetben fut: itt a kamera nem érhető el, érintéssel kipróbálható. A kamerához nyisd meg saját HTTPS-címről.');
+  else if(!window.isSecureContext)w.push('Az oldal nem HTTPS-ről fut, ezért a kamera nem fog elindulni.');
+  if(w.length){$('#envwarn').textContent=w.join(' ');$('#envwarn').hidden=false}})();
+
+/* ---------- feedback ---------- */
+let tt=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},3200)}
+function spark(x,y){const s=document.createElement('div');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),750)}
+const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],craf=0;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function confetti(){if(reduced)return;const r=devicePixelRatio||1,W=cv.width=innerWidth*r,H=cv.height=innerHeight*r,cols=['#f2c14e','#c8102e','#2f8f4e','#fff4e0','#e8743b'];
+  for(let i=0;i<170;i++)parts.push({x:W/2+(Math.random()-.5)*W*.3,y:H*.5,vx:(Math.random()-.5)*W*.02,vy:-(Math.random()*.028+.008)*H,s:(5+Math.random()*7)*r,a:Math.random()*6,va:(Math.random()-.5)*.4,c:cols[i%5],life:200});
+  if(!craf)craf=requestAnimationFrame(step)}
+function step(){const H=cv.height;cx.clearRect(0,0,cv.width,H);
+  for(const p of parts){p.vy+=H*.0007;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;p.life--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()}
+  parts=parts.filter(p=>p.life>0&&p.y<H+40);craf=parts.length?requestAnimationFrame(step):0;if(!craf)cx.clearRect(0,0,cv.width,H)}
+
+/* ---------- warmup ---------- */
+function renderWarm(){$$('#v-warm [data-target]').forEach(el=>el.classList.toggle('down',!!S.warm[+el.dataset.target.slice(1)]));
+  const n=S.warm.filter(Boolean).length;$('#wcount').textContent=`Találatok: ${n} / 2`;$('#wdone').hidden=n<2}
+$('#wreset').addEventListener('click',()=>{S.warm=[false,false];save();renderWarm()});
+
+/* ---------- advent ---------- */
+function order(){return S.opt.shuffle?S.order:Array.from({length:24},(_,i)=>i+1)}
+function renderGrid(){
+  $('#grid').innerHTML=order().map(n=>{const o=S.opened[n];return `<div class="tg${o?' open':''}" data-target="d${n}"><div class="face"><b>${n}</b>${o?`<i>${esc(S.gifts[n-1])}</i>`:''}</div></div>`}).join('');
+  $('#acount').textContent=`Kinyitva: ${Object.keys(S.opened).length} / 24`}
+function allowed(n){if(!S.opt.daily)return true;const d=new Date(),m=d.getMonth();if(m===11)return n<=d.getDate();return m!==10}
+let revAt=0,revT=null;
+function openDay(n){
+  if(S.opened[n]){toast(`${az(n)} ${n}. ajtó már nyitva: ${S.gifts[n-1]}`);return}
+  if(!allowed(n)){sndNo();toast(`${az(n)} ${n}. ajtó még zárva – december ${n}-án nyílik.`);return}
+  const el=$(`[data-target="d${n}"]`);if(el)el.classList.add('hit');
+  S.opened[n]=Date.now();save();sndHit();setTimeout(()=>{renderGrid();reveal(n)},300)}
+function reveal(n){const r=$('#reveal');$('#rday').textContent=`${n}. nap`;$('#rgift').textContent=S.gifts[n-1]||'Meglepetés';
+  r.hidden=false;r.classList.remove('go');void r.offsetWidth;r.classList.add('go');revAt=Date.now();
+  setTimeout(()=>{sndWin();confetti()},650);clearTimeout(revT);if(+S.opt.auto>0)revT=setTimeout(closeReveal,S.opt.auto*1000)}
+function closeReveal(){$('#reveal').hidden=true;clearTimeout(revT)}
+$('#reveal').addEventListener('click',()=>{if(Date.now()-revAt>700)closeReveal()});
+
+/* ---------- hit dispatch ---------- */
+function hitAt(x,y,src){
+  if(view!=='warm'&&view!=='advent')return;
+  spark(x,y);
+  if(!$('#reveal').hidden)return;
+  const el=document.elementFromPoint(x,y),t=el&&el.closest('[data-target]');
+  if(!t){if(src==='cam')toast('Mellé! Próbáld újra.');return}
+  const id=t.dataset.target;
+  if(id[0]==='w'){const i=+id.slice(1);if(S.warm[i])return;S.warm[i]=true;save();sndHit();renderWarm();
+    if(S.warm.every(Boolean))setTimeout(()=>{sndWin();confetti();toast('Szép volt! Jöhet a 24 ajtó.')},700)}
+  else openDay(+id.slice(1))}
+document.addEventListener('pointerdown',e=>{if(!S.opt.tap)return;const t=e.target.closest('[data-target]');if(t)hitAt(e.clientX,e.clientY,'tap')});
+
+/* ---------- camera detection ---------- */
+const video=$('#vid'),pc=document.createElement('canvas'),pctx=pc.getContext('2d',{willReadFrequently:true});
+let stream=null,PW=0,PH=0,bg=null,roi=null,Hm=null,frames=0,cands=[],fired=[],procT=null,mask=null,lab=null,stk=null,lastData=null,lastBlobs=[],lastCamHit=0,calHits=[];
+function camUI(){$$('.camdot').forEach(e=>{e.classList.toggle('live',!!stream);e.textContent=stream?'Kamera figyel':'Kamera ki'});
+  const st=$('#camstat');if(st)st.textContent=stream?(S.cam.corners?'A kamera fut és kalibrálva van.':'A kamera fut, de még nincs kalibrálva.'):(S.cam.corners?'Kalibrálva, a kamera most ki van kapcsolva. Játék indításakor automatikusan elindul.':'A kamera ki van kapcsolva, kalibrálás még nincs.')}
+async function camStart(){
+  if(stream)return true;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Itt nem érhető el a kamera. Nyisd meg HTTPS-címről, Safariban.');return false}
+  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}
+  catch(e){stream=null;toast(e&&e.name==='NotAllowedError'?'Nincs kamera-engedély (Beállítások › Safari › Kamera).':'A kamera nem indult el.');camUI();return false}
+  video.srcObject=stream;try{await video.play()}catch(e){}
+  if(!video.videoWidth)await new Promise(r=>{video.onloadedmetadata=r;setTimeout(r,2500)});
+  initProc();clearInterval(procT);procT=setInterval(proc,80);camUI();return true}
+function camStop(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}clearInterval(procT);procT=null;camUI()}
+function initProc(){const ar=(video.videoWidth||16)/(video.videoHeight||9);PW=192;PH=Math.max(60,Math.round(PW/ar));pc.width=PW;pc.height=PH;const N=PW*PH;
+  bg=new Float32Array(N);mask=new Uint8Array(N);lab=new Int32Array(N);stk=new Int32Array(N);frames=0;cands=[];fired=[];buildRoi()}
+function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
+  for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];const d=A[c][c];if(Math.abs(d)<1e-12)return null;
+    for(let r=0;r<8;r++)if(r!==c){const f=A[r][c]/d;if(!f)continue;for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+  return b.map((v,i)=>v/A[i][i])}
+function apply(h,x,y){const w=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]}
+function buildRoi(){const c=S.cam.corners;Hm=(c&&c.length===4)?homog(c,[[0,0],[1,0],[1,1],[0,1]]):null;if(!PW)return;roi=new Uint8Array(PW*PH);
+  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){let ok=1;if(Hm){const[u,v]=apply(Hm,(x+.5)/PW,(y+.5)/PH);ok=(u>=-.03&&u<=1.03&&v>=-.03&&v<=1.03)?1:0}roi[y*PW+x]=ok}}
+function hsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d>0){if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4)}if(h<0)h+=360;return[h,mx?d/mx:0,mx]}
+function proc(){
+  if(!stream||video.readyState<2||!video.videoWidth)return;
+  if(Math.abs(video.videoWidth/video.videoHeight-PW/PH)>.06)initProc();
+  pctx.drawImage(video,0,0,PW,PH);const d=pctx.getImageData(0,0,PW,PH).data;lastData=d;
+  const N=PW*PH,{hMin,hMax,sMin,vMin}=S.cam,learn=frames<25;frames++;
+  for(let i=0,j=0;i<N;i++,j+=4){let b=0;
+    if(roi[i]){const[h,s,v]=hsv(d[j],d[j+1],d[j+2]);if(v>=vMin&&s>=sMin&&h>=hMin&&h<=hMax)b=1}
+    const k=bg[i];mask[i]=(b&&k<.5&&!learn)?1:0;bg[i]=k+(b-k)*(learn?.3:(b?.012:.08))}
+  lastBlobs=blobs();track(lastBlobs);if(view==='calib')drawCalib()}
+function blobs(){lab.fill(0);const out=[],maxPx=PW*PH*.03;let id=0;
+  for(let i=0;i<mask.length;i++){if(!mask[i]||lab[i])continue;id++;let sp=0,n=0,sx=0,sy=0;stk[sp++]=i;lab[i]=id;
+    while(sp){const p=stk[--sp],x=p%PW,y=(p/PW)|0;n++;sx+=x;sy+=y;
+      if(x>0&&mask[p-1]&&!lab[p-1]){lab[p-1]=id;stk[sp++]=p-1}
+      if(x<PW-1&&mask[p+1]&&!lab[p+1]){lab[p+1]=id;stk[sp++]=p+1}
+      if(y>0&&mask[p-PW]&&!lab[p-PW]){lab[p-PW]=id;stk[sp++]=p-PW}
+      if(y<PH-1&&mask[p+PW]&&!lab[p+PW]){lab[p+PW]=id;stk[sp++]=p+PW}}
+    if(n>=S.cam.minPx&&n<=maxPx)out.push({x:sx/n,y:sy/n,n})}
+  return out}
+function track(bl){const now=performance.now();
+  for(const b of bl){const f=fired.find(f=>Math.hypot(f.x-b.x,f.y-b.y)<9);if(f){f.seen=now;continue}
+    let c=cands.find(c=>Math.hypot(c.x-b.x,c.y-b.y)<6);
+    if(!c){c={x:b.x,y:b.y,first:now,seen:now};cands.push(c)}else{c.x=(c.x+b.x)/2;c.y=(c.y+b.y)/2;c.seen=now}
+    if(now-c.first>=S.cam.persist){c.dead=1;fired.push({x:c.x,y:c.y,seen:now});camHit(c.x/PW,c.y/PH,now)}}
+  cands=cands.filter(c=>!c.dead&&now-c.seen<250);fired=fired.filter(f=>now-f.seen<1500)}
+function camHit(nx,ny,now){
+  if(view==='calib'){calHits.push({x:nx,y:ny,t:now});sndHit();return}
+  if(!Hm||now-lastCamHit<700)return;
+  const[u,v]=apply(Hm,nx,ny);if(u<0||u>1||v<0||v>1)return;
+  lastCamHit=now;hitAt(u*innerWidth,v*innerHeight,'cam')}
+
+/* ---------- calibration ---------- */
+const cc=$('#calcv'),cctx=cc.getContext('2d');let calMode='corners',tmp=[],dbg=false;
+function calMsg(){const m=$('#calmsg');
+  if(!stream){m.textContent='A kamera indítása…';return}
+  if(calMode==='corners')m.textContent=`Koppints a vetített kép ${['bal felső','jobb felső','jobb alsó','bal alsó'][tmp.length]} sarkára (${tmp.length+1}/4). Az arany keret mutatja a kép szélét.`;
+  else if(calMode==='color')m.textContent='Tapaszd a kék lövedéket a falra, és koppints rá a képen.';
+  else m.textContent=`Kész a kalibrálás. Lőj egyet tesztnek – a felismert találat arany körrel jelenik meg. Szín: ${Math.round(S.cam.hMin)}–${Math.round(S.cam.hMax)}°.`}
+async function calibOpen(){calHits=[];tmp=[];calMode=S.cam.corners?'view':'corners';$('#vid').classList.add('big');calMsg();
+  const ok=await camStart();if(!ok){$('#calmsg').textContent='A kamera nem indult el. HTTPS-címről, Safariban nyisd meg az oldalt.'}else calMsg();drawCalib()}
+function vbox(){const r=cc.getBoundingClientRect(),vw=video.videoWidth||16,vh=video.videoHeight||9,s=Math.min(r.width/vw,r.height/vh),dw=vw*s,dh=vh*s;return{r,ox:(r.width-dw)/2,oy:(r.height-dh)/2,dw,dh}}
+function drawCalib(){const b=vbox(),dpr=devicePixelRatio||1;cc.width=b.r.width*dpr;cc.height=b.r.height*dpr;cctx.setTransform(dpr,0,0,dpr,0,0);cctx.clearRect(0,0,b.r.width,b.r.height);
+  const P=(x,y)=>[b.ox+x*b.dw,b.oy+y*b.dh];
+  if(dbg&&mask&&PW){const sx=b.dw/PW,sy=b.dh/PH;cctx.fillStyle='#ff3b3b';for(let i=0;i<mask.length;i++)if(mask[i])cctx.fillRect(b.ox+(i%PW)*sx,b.oy+((i/PW)|0)*sy,sx+.5,sy+.5);
+    cctx.strokeStyle='#ff3b3b';cctx.lineWidth=2;for(const o of lastBlobs){const[x,y]=P(o.x/PW,o.y/PH);cctx.beginPath();cctx.arc(x,y,14,0,7);cctx.stroke()}}
+  const pts=calMode==='corners'?tmp:(S.cam.corners||[]);
+  cctx.strokeStyle='#f2c14e';cctx.fillStyle='#f2c14e';cctx.lineWidth=3;cctx.beginPath();pts.forEach((p,i)=>{const[x,y]=P(p[0],p[1]);i?cctx.lineTo(x,y):cctx.moveTo(x,y)});if(pts.length===4)cctx.closePath();cctx.stroke();
+  pts.forEach(p=>{const[x,y]=P(p[0],p[1]);cctx.beginPath();cctx.arc(x,y,8,0,7);cctx.fill()});
+  const now=performance.now();calHits=calHits.filter(h=>now-h.t<2500);
+  for(const h of calHits){const[x,y]=P(h.x,h.y);cctx.lineWidth=5;cctx.beginPath();cctx.arc(x,y,24,0,7);cctx.stroke()}}
+cc.addEventListener('pointerdown',e=>{if(!stream)return;const b=vbox(),x=(e.clientX-b.r.left-b.ox)/b.dw,y=(e.clientY-b.r.top-b.oy)/b.dh;if(x<0||x>1||y<0||y>1)return;
+  if(calMode==='corners'){tmp.push([x,y]);if(tmp.length===4){S.cam.corners=tmp.slice();save();buildRoi();calMode='view';toast('Sarkok elmentve.')}}
+  else if(calMode==='color'&&lastData){const cx0=Math.round(x*PW),cy0=Math.round(y*PH);let r=0,g=0,bl=0,n=0;
+    for(let yy=cy0-2;yy<=cy0+2;yy++)for(let xx=cx0-2;xx<=cx0+2;xx++){if(xx<0||yy<0||xx>=PW||yy>=PH)continue;const j=(yy*PW+xx)*4;r+=lastData[j];g+=lastData[j+1];bl+=lastData[j+2];n++}
+    if(n){const[h,s,v]=hsv(r/n,g/n,bl/n);if(s<.15){toast('Ez nem tűnik színesnek. Koppints pontosan a lövedékre.');return}
+      S.cam.hMin=Math.max(0,h-24);S.cam.hMax=Math.min(360,h+24);S.cam.sMin=Math.max(.2,+(s*.55).toFixed(2));S.cam.vMin=Math.max(.08,+(v*.4).toFixed(2));save();calMode='view';toast(`Lövedék színe elmentve (${Math.round(h)}°).`)}}
+  calMsg();drawCalib()});
+$('#c-corners').addEventListener('click',()=>{tmp=[];calMode='corners';calMsg();drawCalib()});
+$('#c-color').addEventListener('click',()=>{calMode='color';calMsg()});
+$('#c-dbg').addEventListener('click',e=>{dbg=!dbg;e.target.textContent=dbg?'Felismerés elrejtése':'Felismerés mutatása';drawCalib()});
+$('#c-done').addEventListener('click',()=>{if(calMode==='corners'&&tmp.length)toast('A sarkok nincsenek kész – a régi kalibrálás marad.');show(S.cam.corners?'warm':'home')});
+addEventListener('resize',()=>{if(view==='calib')drawCalib()});
+
+/* ---------- settings ---------- */
+function slider(id,key,fmt){const s=$('#s-'+id),o=$('#o-'+id);s.value=S.cam[key];o.textContent=fmt(S.cam[key]);s.oninput=()=>{S.cam[key]=+s.value;o.textContent=fmt(+s.value);save()}}
+function renderSettings(){camUI();
+  slider('min','minPx',v=>v+' px');slider('per','persist',v=>v+' ms');slider('sat','sMin',v=>Math.round(v*100)+'%');
+  $('#o-hue').textContent=`${Math.round(S.cam.hMin)}–${Math.round(S.cam.hMax)}°`;
+  $('#gifts').innerHTML=S.gifts.map((g,i)=>`<label><span>${i+1}.</span><input type="text" data-i="${i}" class="${S.opened[i+1]?'done':''}" value="${esc(g)}"></label>`).join('');
+  ['daily','tap','shuffle','sound'].forEach(k=>{$('#o-'+k).checked=!!S.opt[k]});$('#o-auto').value=String(S.opt.auto)}
+$('#gifts').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){S.gifts[+i]=e.target.value;save()}});
+['daily','tap','shuffle','sound'].forEach(k=>$('#o-'+k).addEventListener('change',e=>{S.opt[k]=e.target.checked;save()}));
+$('#o-auto').addEventListener('change',e=>{S.opt.auto=+e.target.value;save()});
+$('#camon').addEventListener('click',async()=>{await camStart();camUI()});
+$('#camoff').addEventListener('click',camStop);
+$('#doPaste').addEventListener('click',()=>{const lines=$('#paste').value.split(/\r?\n/).map(l=>l.replace(/^\s*\d+\s*[.)\-:]\s*/,'').trim()).filter(Boolean);
+  if(!lines.length){toast('Üres a lista.');return}lines.slice(0,24).forEach((l,i)=>{S.gifts[i]=l});save();renderSettings();$('#paste').value='';
+  toast(lines.length===24?'Mind a 24 ajándék betöltve.':`${Math.min(lines.length,24)} ajándék betöltve${lines.length<24?', a többi változatlan':' (a 24. utániak kimaradtak)'}.`)});
+$('#copyList').addEventListener('click',async()=>{const t=S.gifts.map((g,i)=>`${i+1}. ${g}`).join('\n');try{await navigator.clipboard.writeText(t);toast('Lista a vágólapon.')}catch(e){$('#paste').value=t;toast('Nem sikerült másolni – a lista a beillesztő mezőbe került.')}});
+$('#reshuffle').addEventListener('click',()=>{S.order=shuffle();save();toast('Számok újrakeverve.')});
+$('#resetWarm').addEventListener('click',()=>{S.warm=[false,false];save();toast('A bemelegítés újraindítva.')});
+let armT=null;
+$('#resetAdv').addEventListener('click',e=>{const b=e.target;if(b.dataset.arm){S.opened={};save();renderSettings();delete b.dataset.arm;b.textContent='Minden ajtó lezárása';toast('Minden ajtó újra zárva.');return}
+  b.dataset.arm='1';b.textContent='Biztos? Koppints újra';clearTimeout(armT);armT=setTimeout(()=>{delete b.dataset.arm;b.textContent='Minden ajtó lezárása'},3500)});
+
+camUI();
+}
+</script>
+</body>
+</html>
