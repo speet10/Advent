@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Célvadászat">
-<meta name="theme-color" content="#0f2419">
+<meta name="theme-color" content="#fffaf2">
 <title>Adventi célvadászat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
@@ -19,14 +19,14 @@
    LAYOUT: teljes képernyő, vékony fejléc, a játéktér kitölti a többit */
 :root{--paper:#fffaf2;--pine:#0f2419;--pine2:#1c3d2b;--red:#c8102e;--red2:#8e0b20;--gold:#f2c14e;--cream:#fff4e0;--ink:#2a1a10;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden}
+html,body{margin:0;height:100%;overflow:hidden;background:#fffaf2}
 body{background:var(--paper);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 body::before{display:none;content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1.5px,transparent 2px);background-size:90px 90px,150px 150px;background-position:10px 20px,60px 80px}
-.view{position:fixed;inset:0;display:none;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.view{position:fixed;top:0;left:0;right:0;height:var(--app-h,100dvh);display:none;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .view.on{display:flex}
 h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.05;margin:0;color:var(--red);text-shadow:0 2px 0 #f2c14e;text-wrap:balance}
 h1{font-size:clamp(36px,7vw,64px)}h2{font-size:clamp(26px,4.5vw,40px)}
-.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar .sp{flex:1}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}.bar .sp{flex:1}.bar>*{flex:none}.bar h2{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{font-weight:800;background:#2a1a100d;border:1px solid #c8102e33;color:var(--ink);border-radius:99px;padding:6px 14px;white-space:nowrap}
 button,.btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--red);color:var(--cream);box-shadow:0 3px 0 var(--red2);cursor:pointer}
 button.alt{background:#2a1a100d;color:var(--ink);box-shadow:none;border:1px solid #2a1a1033}
@@ -39,6 +39,7 @@ button:active{transform:translateY(2px);box-shadow:none}
 /* home */
 #v-home{justify-content:center;align-items:center;text-align:center;gap:18px}
 #v-home p{max-width:560px;margin:0;opacity:.9}
+.menu button small{display:block;font-size:14px;font-weight:700;margin-top:2px;opacity:.85}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:min(720px,100%)}
 .menu button{font-size:19px;min-height:64px}
 .warn{background:#c8102e33;border:1px solid #c8102e88;border-radius:12px;padding:10px 14px;font-size:14px;max-width:620px}
@@ -54,11 +55,11 @@ button:active{transform:translateY(2px);box-shadow:none}
 .who.down .ok{display:block}
 .who.king .plank{background:linear-gradient(#f2c14e,#a87b1a)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-.ovl{position:fixed;inset:0;z-index:22;display:grid;place-items:center;background:#fffaf2f2;padding:20px}
+.ovl{position:fixed;top:0;left:0;right:0;height:var(--app-h,100dvh);z-index:22;display:grid;place-items:center;background:#fffaf2f2;padding:20px}
 .ovl[hidden]{display:none}
 .res{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:640px}
 .res h1{color:var(--red);text-shadow:0 3px 0 #f2c14e88}
-.res strong{font:900 clamp(26px,5vw,48px)/1.1 Nunito,sans-serif}
+.res strong{font:900 clamp(26px,5vw,48px)/1.1 Nunito,sans-serif}.res .rb{color:var(--red);font-weight:900}.res{max-height:calc(var(--app-h,100dvh) - 24px);overflow:auto}
 .res p{margin:0;font-weight:700;font-size:clamp(17px,2.4vw,22px)}
 .stars{width:min(260px,60vw);height:auto}.stars use{fill:#e7dcc6}.stars use.on{fill:var(--gold);stroke:#a87b1a;stroke-width:3}
 .ovl button.dark{background:#2a1a100d;color:var(--ink);border-color:#2a1a1033}
@@ -76,7 +77,7 @@ button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,s
 .face i{font-style:normal;font-weight:800;font-size:calc(var(--d)*.105);line-height:1.1;color:var(--cream);padding:0 14%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tg.hit .face{transform:scale(1.15)}
 /* reveal */
-#reveal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#fffaf2f2;padding:20px}
+#reveal{position:fixed;top:0;left:0;right:0;height:var(--app-h,100dvh);z-index:20;display:grid;place-items:center;background:#fffaf2f2;padding:20px}
 #reveal[hidden]{display:none}
 .rbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:900px}
 .rbox svg{width:clamp(110px,20vmin,190px);height:auto}
@@ -97,7 +98,7 @@ button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,s
 #fab{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;padding:0;border-radius:50%;background:#2a1a1014;box-shadow:none;border:1px solid #2a1a1033;display:grid;place-items:center;opacity:.55}
 #fab[hidden]{display:none}
 /* settings */
-#v-settings{background:var(--cream);color:var(--ink);overflow-y:auto;display:none;gap:0}
+#v-settings{background:#fffaf2;color:var(--ink);overflow-y:auto;display:none;gap:0}
 #v-settings.on{display:block}
 #v-settings h2{color:var(--red);text-shadow:none}
 #v-settings section{max-width:760px;margin:0 auto;padding:18px 0;border-bottom:1px solid #2a1a1022}
@@ -108,8 +109,8 @@ button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,s
 label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
 label.chk input{width:22px;height:22px;accent-color:var(--red)}
 .gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
-.gifts label{display:flex;align-items:center;gap:8px;font-weight:900}
-.gifts label span{width:2.2em;text-align:right;color:var(--red)}
+.gifts .gr{display:flex;align-items:center;gap:8px;font-weight:900}.gifts .fx{display:flex;align-items:center;gap:4px;font-size:14px;min-height:44px}.gifts .fx input{width:20px;height:20px;accent-color:var(--red)}
+.gifts .gr span{width:2.2em;text-align:right;color:var(--red)}
 input[type=text],textarea,select{font:16px Nunito,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2a1a1040;background:#fff;color:var(--ink)}
 .gifts input.done{background:#e9f3ea}
 textarea{min-height:120px;user-select:text;-webkit-user-select:text}
@@ -125,6 +126,10 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 #calbox.top{top:max(14px,env(safe-area-inset-top));transform:translateX(-50%)}
 #calbox{pointer-events:none}#calbox button{pointer-events:auto}#calbox[hidden]{display:none}#calbox .row{justify-content:center}
 #calmsg{font-weight:800;font-size:17px}
+@media (max-width:900px){.bar .camdot{font-size:0;gap:0;padding:9px}}
+@media (max-height:520px){h1{font-size:clamp(30px,9vh,48px)}h2{font-size:28px}.pill,.bar button,button.pill{font-size:14px;min-height:36px;padding:6px 12px}.view{gap:6px}
+  .menu button{min-height:52px}.res{gap:2px;padding:10px 24px}.stars{width:auto;height:48px}.res h1{font-size:34px}.res strong{font-size:26px}.res p{font-size:15px}
+  .rbox{gap:4px}.rbox svg{width:72px}.card strong{font-size:clamp(28px,10vh,48px)}.card small{font-size:22px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:600px){.sl{grid-template-columns:7em minmax(0,1fr) 3.5em}}
 </style>
@@ -133,20 +138,18 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 <video id="vid" playsinline muted autoplay></video>
 
 <div class="view on" id="v-home">
-  <h1>Adventi célvadászat</h1>
-  <p>Előbb a Diótörők, a végén az Egérkirály, aztán 24 céltábla-ajtó. Minden találat egy meglepetést rejt.</p>
+  <h1>Boldog adventi mókázást Lili!</h1>
   <div class="menu">
-    <button class="gold" data-go="warm">Bemelegítés</button>
+    <button class="gold" data-go="warm">Karácsonyi meló<small id="hbest"></small></button>
     <button data-go="advent">Adventi játék</button>
     <button class="alt" data-go="calib">Kamera beállítása</button>
     <button class="alt" data-go="settings">Ajándékok és beállítások</button>
   </div>
-  <button class="alt" id="fs">Teljes képernyő</button>
   <div class="warn" id="envwarn" hidden></div>
 </div>
 
 <div class="view" id="v-warm">
-  <div class="bar"><h2>Bemelegítés</h2><span class="sp"></span><span class="pill camdot">Kamera</span><span class="pill" id="wround"></span><span class="pill" id="wcount"></span><button class="alt" id="wreset">Újrakezdés</button></div>
+  <div class="bar"><h2>Karácsonyi meló</h2><span class="sp"></span><span class="pill camdot">Kamera</span><span class="pill" id="wround"></span><span class="pill" id="wcount"></span><button class="alt" id="wreset">Újrakezdés</button></div>
   <div class="stage" id="stage"></div>
 </div>
 <template id="tpl-nut"><svg viewBox="0 0 120 240" aria-hidden="true">
@@ -215,21 +218,22 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
   </section>
   <section>
     <h3>Ajándékok</h3>
-    <p>Mentés automatikus. A zöld mezők ajtaja már nyitva van – ezek eltűnnek a játékból, a maradék célpontok pedig egyre nagyobbak lesznek.</p>
+    <p>Mentés automatikus. A zöld mezők ajándékát már megkapta. A „fix” pipával jelölt ajándék mindig a saját napján jön (pl. a 6. a 6. ajtó mögött), a többit a játék sorsolja.</p>
     <div class="gifts" id="gifts"></div>
     <p style="margin-top:14px"><b>Teljes lista beillesztése</b> – soronként egy ajándék, a sorszám elhagyható:</p>
-    <textarea id="paste" placeholder="1. Arcmaszk&#10;2. ..."></textarea>
+    <textarea id="paste" placeholder="1. 👵🥇&#10;2. 🍐🌾"></textarea>
     <div class="row"><button id="doPaste">Lista betöltése</button><button class="alt" id="copyList">Lista másolása</button></div>
   </section>
   <section>
     <h3>Játék</h3>
+    <label class="chk"><input type="checkbox" id="o-draw">Ajándékok sorsolása: a nem „fix” ajándékok véletlenszerű ajtó mögé kerülnek</label>
     <label class="chk"><input type="checkbox" id="o-daily">Napi zár: csak a mai és korábbi napok ajtaja nyílik</label>
     <label class="chk"><input type="checkbox" id="o-tap">Érintéses találat is (tartalék, ha a kamera nem lát)</label>
     <label class="chk"><input type="checkbox" id="o-shuffle">Számok összekeverve, mint egy igazi naptáron</label>
     <label class="chk"><input type="checkbox" id="o-sound">Hangok</label>
-    <div class="row"><span style="font-weight:700">Bemelegítés:</span><select id="o-rounds" style="width:auto"><option value="1">1 kör Diótörő</option><option value="2">2 kör Diótörő</option><option value="3">3 kör Diótörő</option><option value="4">4 kör Diótörő</option></select><span>+ Egérkirály a végén</span></div>
+    <div class="row"><span style="font-weight:700">Karácsonyi meló:</span><select id="o-rounds" style="width:auto"><option value="1">1 kör Diótörő</option><option value="2">2 kör Diótörő</option><option value="3">3 kör Diótörő</option><option value="4">4 kör Diótörő</option></select><span>+ Egérkirály a végén</span></div>
     <div class="row"><span style="font-weight:700">Ajándékkártya bezárása:</span><select id="o-auto" style="width:auto"><option value="0">koppintásra</option><option value="8">8 mp után</option><option value="12">12 mp után</option><option value="20">20 mp után</option></select></div>
-    <div class="row"><button class="alt" id="reshuffle">Számok újrakeverése</button><button class="alt" id="resetWarm">Bemelegítés újra</button><button class="alt" id="resetAdv">Minden ajtó lezárása</button></div>
+    <div class="row"><button class="alt" id="reshuffle">Számok újrakeverése</button><button class="alt" id="resetWarm">Karácsonyi meló újra</button><button class="alt" id="resetBest">Legjobb eredmény törlése</button><button class="alt" id="resetAdv">Minden ajtó lezárása</button></div>
   </section>
   <section>
     <h3>Így állítsd be</h3>
@@ -256,7 +260,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 </div></div>
 <div id="result" class="ovl" hidden><div class="card res">
   <svg class="stars" viewBox="0 0 330 100" aria-hidden="true"><defs><path id="st" d="M50 6l13 28 30 4-22 21 6 30-27-15-27 15 6-30L7 38l30-4z"/></defs><use href="#st" x="0" class="s1"/><use href="#st" x="115" y="-4" class="s2"/><use href="#st" x="230" class="s3"/></svg>
-  <h1>Szép volt!</h1><strong id="rshots"></strong><p id="racc"></p>
+  <h1>Szép volt!</h1><strong id="rshots"></strong><p id="racc"></p><p id="rbest" class="rb"></p>
   <div class="row"><button class="alt dark" id="ragain">Még egyszer</button><button class="gold" id="rnext">Jöhet a 24 ajtó</button></div>
 </div></div>
 <div id="olist" class="ovl" hidden><div class="card ol"><h2>Már megvan</h2><ol id="olistItems"></ol><button class="gold" id="olClose">Bezárás</button></div></div>
@@ -267,14 +271,20 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const setH=()=>{const h=(window.visualViewport&&visualViewport.height)||innerHeight;document.documentElement.style.setProperty('--app-h',Math.round(h)+'px')};
+setH();addEventListener('resize',setH);addEventListener('orientationchange',()=>setTimeout(setH,300));if(window.visualViewport)visualViewport.addEventListener('resize',setH);
 const LS='advent-celvadaszat-v1';
-const DEF={gifts:Array.from({length:24},(_,i)=>`${i+1}. meglepetés`),opened:{},warm:[false,false],order:null,
-  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2},
+const GIFTS=["👵🥇", "🍐🌾", "🌫️☁️", "🌚🌅", "🥇🥜", "👧🥚", "🌚🌅", "🥜💔🩴", "🧣🤎", "🧘‍♀️🥛", "🪵🍊🫖+🍎🫖", "🍫🎅", "🍇🥤🧚📖", "🍑🍺", "🥭🍺", "💆‍♀️🎭", "👁️🖌️🎨", "👁️🖌️🎨", "📕", "📗", "📘", "👧🥚", "👧🥚", "👧🥚"];
+const DEF={gifts:GIFTS.slice(),fixed:Array(24).fill(false),assign:{},best:null,opened:{},warm:[false,false],order:null,
+  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2,draw:true},
   cam:{corners:null,hMin:190,hMax:255,sMin:.4,vMin:.16,minPx:4,persist:350}};
 let S=null;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
 S.opt=Object.assign({},DEF.opt,S.opt);S.cam=Object.assign({},DEF.cam,S.cam);
-if(!Array.isArray(S.gifts)||S.gifts.length!==24)S.gifts=DEF.gifts.slice();
+if(!Array.isArray(S.gifts)||S.gifts.length!==24||S.gifts.every(g=>/^\d+\. meglepetés$/.test(g)))S.gifts=DEF.gifts.slice();
+if(!Array.isArray(S.fixed)||S.fixed.length!==24)S.fixed=Array(24).fill(false);
+if(!S.assign||typeof S.assign!=='object')S.assign={};for(const n in S.opened)if(S.assign[n]==null)S.assign[n]=n-1;
+const giftOf=n=>S.gifts[S.assign[n]!=null?S.assign[n]:n-1]||'Meglepetés';
 if(!Array.isArray(S.warm))S.warm=[false,false];
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}};
 const shuffle=()=>{const a=Array.from({length:24},(_,i)=>i+1);for(let i=23;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -310,12 +320,7 @@ document.addEventListener('pointerdown',audio);
 let wl=null;
 async function wake(){try{if('wakeLock' in navigator&&!wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{wl=null})}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(view==='warm'||view==='advent'))wake()});
-$('#fs').addEventListener('click',()=>{
-  const d=document.documentElement,f=d.requestFullscreen||d.webkitRequestFullscreen;
-  if(navigator.standalone){toast('Már teljes képernyős módban fut.');return}
-  if(f){try{const p=f.call(d);if(p&&p.catch)p.catch(()=>toast('iPhone-on: Megosztás › Főképernyőhöz adás, és onnan indítsd.'))}catch(e){toast('iPhone-on: Megosztás › Főképernyőhöz adás, és onnan indítsd.')}}
-  else toast('iPhone-on: Megosztás › Főképernyőhöz adás, és onnan indítsd.');
-});
+
 (()=>{const w=[];let framed=false;try{framed=window.top!==window}catch(e){framed=true}
   if(framed)w.push('Előnézetben fut: itt a kamera nem érhető el, érintéssel kipróbálható. A kamerához nyisd meg saját HTTPS-címről.');
   else if(!window.isSecureContext)w.push('Az oldal nem HTTPS-ről fut, ezért a kamera nem fog elindulni.');
@@ -345,8 +350,8 @@ function placeTargets(){const st=$('#stage'),SW=st.clientWidth||800,SH=st.client
       let d=Infinity;for(const o of out)d=Math.min(d,Math.max(Math.abs(o.x-x)-w,Math.abs(o.y-y)-h));
       if(d>w*.15){best={x,y};break}if(d>bd){bd=d;best={x,y}}}
     out.push(best)}
-  W.t=out.map((o,i)=>({id:king?'k':'n'+i,x:o.x,y:o.y,w,h,down:false}));
-  st.innerHTML=W.t.map(t=>`<div class="who${king?' king':''}" data-target="${t.id}" style="left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px">${king?KING:NUT}<i class="plank"></i><div class="ok">Talált!</div></div>`).join('');
+  W.t=out.map((o,i)=>({id:king?'k':'n'+i,x:o.x/SW*100,y:o.y/SH*100,h:h/SH*100,down:false}));
+  st.innerHTML=W.t.map(t=>`<div class="who${king?' king':''}" data-target="${t.id}" style="left:${t.x}%;top:${t.y}%;height:${t.h}%;aspect-ratio:${(w/h).toFixed(3)}">${king?KING:NUT}<i class="plank"></i><div class="ok">Talált!</div></div>`).join('');
   relearn();warmBar()}
 function warmBar(){$('#wround').textContent=W.phase==='king'?'Végső cél: Egérkirály':`Diótörők – ${W.round}. kör / ${S.opt.rounds}`;$('#wcount').textContent=`Lövés: ${W.shots} · Talált: ${W.hits}`}
 function renderWarm(){if(!W.round||W.phase==='done')warmNew();else placeTargets()}
@@ -362,33 +367,43 @@ function warmResult(){const acc=W.shots?W.hits/W.shots:0,stars=acc>=.8?3:acc>=.5
   $('#rshots').textContent=`${W.shots} lövésből ${W.hits} talált`;
   $('#racc').textContent=`Pontosság: ${Math.round(acc*100)}% – ${stars===3?'igazi mesterlövész!':stars===2?'nagyon ügyes!':'gyakorlás teszi a mestert!'}`;
   $$('.stars use').forEach((u,i)=>u.classList.toggle('on',i<stars));
-  $('#result').hidden=false;relearn();sndWin();confetti()}
+    const rec=!S.best||acc>S.best.acc||(acc===S.best.acc&&W.hits>S.best.hits);if(rec&&W.shots){S.best={acc,hits:W.hits,shots:W.shots,at:Date.now()};save()}
+  $('#rbest').textContent=(rec&&W.shots?'Új rekord! ':`Legjobb: ${Math.round(S.best.acc*100)}% · `)+(S.best&&S.best.acc>=.8?'A 80%-os cél teljesítve!':'Cél: legalább 80% december 24-ig.');
+  homeBest();$('#result').hidden=false;relearn();sndWin();confetti()}
+function homeBest(){const b=S.best,e=$('#hbest');if(!e)return;e.textContent=b?`Legjobb: ${Math.round(b.acc*100)}% (${b.hits}/${b.shots} talált) · ${b.acc>=.8?'cél teljesítve!':'cél: 80% dec. 24-ig'}`:'Cél: 80% pontosság december 24-ig'}
+homeBest();
+$('#resetBest').addEventListener('click',()=>{S.best=null;save();homeBest();toast('Legjobb eredmény törölve.')});
 $('#wreset').addEventListener('click',warmNew);
 $('#ragain').addEventListener('click',warmNew);
 $('#rnext').addEventListener('click',()=>{$('#result').hidden=true;show('advent')});
-addEventListener('resize',()=>{if(view==='warm'&&W.phase!=='done')placeTargets();if(view==='advent')fitGrid()});
+
 
 /* ---------- advent ---------- */
 function order(){return S.opt.shuffle?S.order:Array.from({length:24},(_,i)=>i+1)}
 function renderGrid(){const left=order().filter(n=>!S.opened[n]);
   $('#grid').innerHTML=left.length?left.map(n=>`<div class="tg" data-target="d${n}"><div class="face"><b>${n}</b></div></div>`).join(''):'<div class="finale"><h2>Minden ajándék megvan!</h2><p>Boldog karácsonyt!</p></div>';
-  fitGrid();relearn();$('#acount').textContent=`Megvan: ${24-left.length} / 24 · Maradt: ${left.length}`}
+  fitGrid();relearn();$('#acount').textContent=`Megvan: ${24-left.length}/24 · Maradt: ${left.length}`}
 function fitGrid(){const g=$('#grid'),n=g.querySelectorAll('.tg').length;if(!n)return;const gw=g.clientWidth,gh=g.clientHeight;let best=0;
   for(let c=1;c<=n;c++){const r=Math.ceil(n/c),sz=Math.min(gw/c,gh/r);if(sz>best)best=sz}
   g.style.setProperty('--s',Math.floor(Math.min(best,gh*.9))+'px')}
 $('#acount').addEventListener('click',()=>{const L=Object.entries(S.opened).sort((a,b)=>a[1]-b[1]);
-  $('#olistItems').innerHTML=L.length?L.map(([n])=>`<li><b>${n}. nap</b>${esc(S.gifts[n-1])}</li>`).join(''):'<li>Még egy ajándék sincs kinyitva.</li>';$('#olist').hidden=false});
-let aArm=null;$('#aReset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.arm){delete b.dataset.arm;b.textContent='Napok visszaállítása';S.opened={};save();renderGrid();toast('Mind a 24 nap újra zárva.');return}
+  $('#olistItems').innerHTML=L.length?L.map(([n])=>`<li><b>${n}. nap</b>${esc(giftOf(n))}</li>`).join(''):'<li>Még egy ajándék sincs kinyitva.</li>';$('#olist').hidden=false});
+let aArm=null;$('#aReset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.arm){delete b.dataset.arm;b.textContent='Napok visszaállítása';S.opened={};S.assign={};save();renderGrid();toast('Mind a 24 nap újra zárva.');return}
   b.dataset.arm='1';b.textContent='Biztos? Koppints újra';clearTimeout(aArm);aArm=setTimeout(()=>{delete b.dataset.arm;b.textContent='Napok visszaállítása'},3500)});
+try{new ResizeObserver(()=>{if(view==='advent')fitGrid()}).observe($('#grid'))}catch(e){addEventListener('resize',()=>{if(view==='advent')fitGrid()})}
 $('#olClose').addEventListener('click',()=>{$('#olist').hidden=true});
 function allowed(n){if(!S.opt.daily)return true;const d=new Date(),m=d.getMonth();if(m===11)return n<=d.getDate();return m!==10}
 let revAt=0,revT=null;
 function openDay(n){
-  if(S.opened[n]){toast(`${az(n)} ${n}. ajtó már nyitva: ${S.gifts[n-1]}`);return}
+  if(S.opened[n]){toast(`${az(n)} ${n}. ajtó már nyitva: ${giftOf(n)}`);return}
   if(!allowed(n)){sndNo();toast(`${az(n)} ${n}. ajtó még zárva – december ${n}-án nyílik.`);return}
   const el=$(`[data-target="d${n}"]`);if(el)el.classList.add('hit');
-  S.opened[n]=Date.now();save();sndHit();setTimeout(()=>{renderGrid();reveal(n)},300)}
-function reveal(n){const r=$('#reveal');$('#rday').textContent=`${n}. nap`;$('#rgift').textContent=S.gifts[n-1]||'Meglepetés';
+  S.assign[n]=pickGift(n);S.opened[n]=Date.now();save();sndHit();setTimeout(()=>{renderGrid();reveal(n)},300)}
+function pickGift(n){if(!S.opt.draw||S.fixed[n-1])return n-1;const used=new Set(Object.values(S.assign).map(Number));
+  let pool=[];for(let i=0;i<24;i++)if(!S.fixed[i]&&!used.has(i))pool.push(i);
+  if(!pool.length)for(let i=0;i<24;i++)if(!used.has(i))pool.push(i);
+  return pool.length?pool[Math.floor(Math.random()*pool.length)]:n-1}
+function reveal(n){const r=$('#reveal');$('#rday').textContent=`${n}. nap`;$('#rgift').textContent=giftOf(n);
   r.hidden=false;relearn();r.classList.remove('go');void r.offsetWidth;r.classList.add('go');revAt=Date.now();
   setTimeout(()=>{sndWin();confetti()},650);clearTimeout(revT);if(+S.opt.auto>0)revT=setTimeout(closeReveal,S.opt.auto*1000)}
 function closeReveal(){$('#reveal').hidden=true;relearn();clearTimeout(revT)}
@@ -540,10 +555,12 @@ function slider(id,key,fmt){const s=$('#s-'+id),o=$('#o-'+id);s.value=S.cam[key]
 function renderSettings(){camUI();
   slider('min','minPx',v=>v+' px');slider('per','persist',v=>v+' ms');slider('sat','sMin',v=>Math.round(v*100)+'%');
   $('#o-hue').textContent=`${Math.round(S.cam.hMin)}–${Math.round(S.cam.hMax)}°`;
-  $('#gifts').innerHTML=S.gifts.map((g,i)=>`<label><span>${i+1}.</span><input type="text" data-i="${i}" class="${S.opened[i+1]?'done':''}" value="${esc(g)}"></label>`).join('');
-  ['daily','tap','shuffle','sound'].forEach(k=>{$('#o-'+k).checked=!!S.opt[k]});$('#o-auto').value=String(S.opt.auto);$('#o-rounds').value=String(S.opt.rounds)}
+  const used=new Set(Object.values(S.assign).map(Number));
+  $('#gifts').innerHTML=S.gifts.map((g,i)=>`<div class="gr"><span>${i+1}.</span><input type="text" data-i="${i}" class="${used.has(i)?'done':''}" value="${esc(g)}"><label class="fx"><input type="checkbox" data-f="${i}"${S.fixed[i]?' checked':''}>fix</label></div>`).join('');
+  ['daily','tap','shuffle','sound','draw'].forEach(k=>{$('#o-'+k).checked=!!S.opt[k]});$('#o-auto').value=String(S.opt.auto);$('#o-rounds').value=String(S.opt.rounds)}
 $('#gifts').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){S.gifts[+i]=e.target.value;save()}});
-['daily','tap','shuffle','sound'].forEach(k=>$('#o-'+k).addEventListener('change',e=>{S.opt[k]=e.target.checked;save()}));
+$('#gifts').addEventListener('change',e=>{const f=e.target.dataset.f;if(f!=null){S.fixed[+f]=e.target.checked;save()}});
+['daily','tap','shuffle','sound','draw'].forEach(k=>$('#o-'+k).addEventListener('change',e=>{S.opt[k]=e.target.checked;save()}));
 $('#o-auto').addEventListener('change',e=>{S.opt.auto=+e.target.value;save()});
 $('#o-rounds').addEventListener('change',e=>{S.opt.rounds=+e.target.value;save();W.round=0});
 $('#camon').addEventListener('click',async()=>{await camStart();camUI()});
@@ -555,7 +572,7 @@ $('#copyList').addEventListener('click',async()=>{const t=S.gifts.map((g,i)=>`${
 $('#reshuffle').addEventListener('click',()=>{S.order=shuffle();save();toast('Számok újrakeverve.')});
 $('#resetWarm').addEventListener('click',()=>{W.round=0;toast('A bemelegítés elölről indul.')});
 let armT=null;
-$('#resetAdv').addEventListener('click',e=>{const b=e.target;if(b.dataset.arm){S.opened={};save();renderSettings();delete b.dataset.arm;b.textContent='Minden ajtó lezárása';toast('Minden ajtó újra zárva.');return}
+$('#resetAdv').addEventListener('click',e=>{const b=e.target;if(b.dataset.arm){S.opened={};S.assign={};save();renderSettings();delete b.dataset.arm;b.textContent='Minden ajtó lezárása';toast('Minden ajtó újra zárva.');return}
   b.dataset.arm='1';b.textContent='Biztos? Koppints újra';clearTimeout(armT);armT=setTimeout(()=>{delete b.dataset.arm;b.textContent='Minden ajtó lezárása'},3500)});
 
 camUI();
