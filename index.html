@@ -230,7 +230,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
   <section>
     <h3>Zene és hangok</h3>
     <label class="chk"><input type="checkbox" id="o-music">Háttérzene</label>
-    <div class="row"><span style="font-weight:700">Dallam:</span><select id="o-song" style="width:auto"><option value="jingle">Jingle Bells</option><option value="silent">Csendes éj</option><option value="own">Saját zene</option></select></div>
+    <div class="row"><span style="font-weight:700">Dallam:</span><select id="o-song" style="width:auto"><option value="nutcracker">A Diótörő – Cukortündér tánca</option><option value="jingle">Jingle Bells</option><option value="silent">Csendes éj</option><option value="own">Saját zene</option></select></div>
     <div class="sl"><span>Zene hangereje</span><input type="range" id="s-vol" min="0" max="1" step="0.05"><output id="o-vol"></output></div>
     <div class="row"><label class="btn alt" style="display:inline-flex;align-items:center;background:#2a1a100d;color:var(--ink);box-shadow:none;border:1px solid #2a1a1033">Saját zene feltöltése<input type="file" id="musfile" accept="audio/*" hidden></label><span id="musname"></span></div>
     <label class="chk"><input type="checkbox" id="o-sound">Hangeffektek (találat, ajándék)</label>
@@ -294,7 +294,7 @@ setH();addEventListener('resize',setH);addEventListener('orientationchange',()=>
 const LS='advent-celvadaszat-v1';
 const GIFTS=["👵🥇", "🍐🌾", "🌫️☁️", "🌚🌅", "🥇🥜", "👧🥚", "🌚🌅", "🥜💔🩴", "🧣🤎", "🧘‍♀️🥛", "🪵🍊🫖+🍎🫖", "🍫🎅", "🍇🥤🧚📖", "🍑🍺", "🥭🍺", "💆‍♀️🎭", "👁️🖌️🎨", "👁️🖌️🎨", "📕", "📗", "📘", "👧🥚", "👧🥚", "👧🥚"];
 const DEF={gifts:GIFTS.slice(),fixed:Array(24).fill(false),assign:{},best:null,opened:{},warm:[false,false],order:null,
-  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2,draw:true,music:true,song:'jingle',vol:.35,goal:80,musName:''},txt:{},
+  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2,draw:true,music:true,song:'nutcracker',songV:2,vol:.35,goal:80,musName:''},txt:{},
   cam:{corners:null,hMin:190,hMax:255,sMin:.4,vMin:.16,minPx:4,persist:350}};
 let S=null;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
@@ -303,6 +303,7 @@ if(!Array.isArray(S.gifts)||S.gifts.length!==24||S.gifts.every(g=>/^\d+\. meglep
 if(!Array.isArray(S.fixed)||S.fixed.length!==24)S.fixed=Array(24).fill(false);
 if(!S.assign||typeof S.assign!=='object')S.assign={};for(const n in S.opened)if(S.assign[n]==null)S.assign[n]=n-1;
 if(!S.txt||typeof S.txt!=='object')S.txt={};
+if(!S.opt.songV){if(S.opt.song!=='own')S.opt.song='nutcracker';S.opt.songV=2}
 const TXT=[['home','Kezdőképernyő felirata','Boldog adventi mókázást Lili!'],['btnWarm','Gyakorló játék neve','Karácsonyi meló'],['btnAdvent','Ajándékos játék gombja','Adventi játék'],['adventTitle','Ajándékos játék címe','Adventi célvadászat'],['kingToast','Amikor jön az Egérkirály','És most a végső cél: az Egérkirály!'],['miss','Mellé lövésnél','Mellé! Próbáld újra.'],['resTitle','Eredmény címe','Szép volt!'],['acc3','Dicséret – cél felett','igazi mesterlövész!'],['acc2','Dicséret – jó','nagyon ügyes!'],['acc1','Dicséret – gyakorló','gyakorlás teszi a mestert!'],['goalText','Cél szövege','Cél: legalább 80% december 24-ig.'],['goalDone','Ha a cél teljesült','A cél teljesítve!'],['next','Továbblépés gomb','Jöhet a 24 ajtó'],['revealHint','Ajándékkártya alatt','Koppints a bezáráshoz'],['finaleTitle','Ha minden ajándék megvan','Minden ajándék megvan!'],['finaleSub','Utolsó üzenet','Boldog karácsonyt!']];
 const T=k=>{const v=S.txt[k];return v!=null&&String(v).trim()!==''?v:(TXT.find(x=>x[0]===k)||['','',''])[2]};
 const applyTexts=()=>$$('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});
@@ -339,21 +340,26 @@ const sndNo=()=>tone(196,0,.3,'sawtooth',.06);
 document.addEventListener('pointerdown',()=>{audio();if(S.opt.music&&!mus.on)musStart()});
 /* ---------- music (public-domain melodies, synthesized) ---------- */
 const SONGS={
+  nutcracker:{beat:.19,bstep:4,bass:[52,47],n:[[79,1],[76,1],[79,2],[78,2],[75,2],[76,2],[74,1],[74,1],[74,2],[73,1],[73,1],[73,2],[72,1],[72,1],[72,2],[71,2],
+    [76,1],[72,1],[76,2],[71,2],[76,2],[74,1],[72,1],[71,1],[70,1],[79,1],[76,1],[79,2],[78,2],[72,2],[71,2],[79,1],[79,1],[79,2],[78,1],[78,1],[78,2],[76,1],[76,1],[76,2],[0,6]]},
   jingle:{beat:.3,n:[[64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1.5],[65,.5],[65,1],[64,1],[64,1],[64,.5],[64,.5],[64,1],[62,1],[62,1],[64,1],[62,2],[67,2],
     [64,1],[64,1],[64,2],[64,1],[64,1],[64,2],[64,1],[67,1],[60,1.5],[62,.5],[64,4],[65,1],[65,1],[65,1],[65,1],[65,1],[64,1],[64,1],[64,.5],[64,.5],[67,1],[67,1],[65,1],[62,1],[60,4]]},
   silent:{beat:.27,n:[[67,3],[69,1],[67,2],[64,6],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[71,6],[72,4],[72,2],[67,6],[69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],
     [69,4],[69,2],[72,3],[71,1],[69,2],[67,3],[69,1],[67,2],[64,6],[74,4],[74,2],[77,3],[74,1],[71,2],[72,6],[76,6],[72,4],[67,2],[64,2],[67,3],[65,1],[62,2],[60,10]]}};
-const mus={on:false,i:0,t:0,timer:null,gain:null,el:null,src:null,url:null,duck:1};
-function musGain(){const a=audio();if(!a)return null;if(!mus.gain){mus.gain=a.createGain();mus.gain.connect(a.destination)}mus.gain.gain.setTargetAtTime(S.opt.vol*mus.duck,a.currentTime,.15);return mus.gain}
+const mus={on:false,i:0,t:0,bi:0,bt:0,timer:null,gain:null,el:null,src:null,url:null,duck:1};
+function musGain(){const a=audio();if(!a)return null;if(!mus.gain){mus.gain=a.createGain();mus.gain.connect(a.destination);
+    try{const dl=a.createDelay(1),fb=a.createGain(),wet=a.createGain();dl.delayTime.value=.24;fb.gain.value=.28;wet.gain.value=.22;mus.gain.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(a.destination)}catch(e){}}mus.gain.gain.setTargetAtTime(S.opt.vol*mus.duck,a.currentTime,.15);return mus.gain}
 function musDuck(on){mus.duck=on?.3:1;if(mus.gain&&ac)musGain()}
-function mnote(m,t,d){const f=440*2**((m-69)/12),L=Math.max(.7,d*1.7);for(const[fr,g]of[[f,.42],[f*2,.1],[f/2,.14]]){const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=fr;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0006,t+L);o.connect(v);v.connect(mus.gain);o.start(t);o.stop(t+L+.05)}}
-function musTick(){if(!ac||!mus.on)return;const sg=SONGS[S.opt.song]||SONGS.jingle;let k=0;
-  while(mus.t<ac.currentTime+.7&&k++<40){if(mus.t<ac.currentTime)mus.t=ac.currentTime+.05;const[m,b]=sg.n[mus.i%sg.n.length];mnote(m,mus.t,b*sg.beat);mus.t+=b*sg.beat;mus.i++;if(mus.i>=sg.n.length){mus.i=0;mus.t+=sg.beat*3}}}
+function mnote(m,t,d){const f=440*2**((m-69)/12),L=Math.max(.9,d*2);for(const[fr,g]of[[f,.4],[f*2,.09],[f*4,.025]]){const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=fr;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0006,t+L);o.connect(v);v.connect(mus.gain);o.start(t);o.stop(t+L+.05)}}
+function mpluck(m,t){const f=440*2**((m-69)/12),o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.16,t+.008);v.gain.exponentialRampToValueAtTime(.0006,t+.3);o.connect(v);v.connect(mus.gain);o.start(t);o.stop(t+.35)}
+function musTick(){if(!ac||!mus.on)return;const sg=SONGS[S.opt.song]||SONGS.nutcracker;let k=0;
+  if(sg.bass){if(mus.bt<ac.currentTime)mus.bt=ac.currentTime+.05;while(mus.bt<ac.currentTime+.7&&k++<20){mpluck(sg.bass[mus.bi++%sg.bass.length],mus.bt);mus.bt+=sg.beat*(sg.bstep||1)}}k=0;
+  while(mus.t<ac.currentTime+.7&&k++<40){if(mus.t<ac.currentTime)mus.t=ac.currentTime+.05;const[m,b]=sg.n[mus.i%sg.n.length];if(m)mnote(m,mus.t,b*sg.beat);mus.t+=b*sg.beat;mus.i++;if(mus.i>=sg.n.length){mus.i=0;if(!sg.bass)mus.t+=sg.beat*3}}}
 async function musStart(){if(!S.opt.music||mus.on)return;const a=audio();if(!a)return;musGain();mus.on=true;
   if(S.opt.song==='own'){const blob=await idbGet('music');if(!mus.on)return;if(blob){
     if(!mus.el){mus.el=new Audio();mus.el.loop=true;mus.el.setAttribute('playsinline','');try{mus.src=a.createMediaElementSource(mus.el);mus.src.connect(mus.gain)}catch(e){}}
     if(mus.url)URL.revokeObjectURL(mus.url);mus.url=URL.createObjectURL(blob);mus.el.src=mus.url;try{await mus.el.play()}catch(e){mus.on=false}return}}
-  mus.i=0;mus.t=a.currentTime+.1;clearInterval(mus.timer);mus.timer=setInterval(musTick,120);musTick()}
+  mus.i=0;mus.bi=0;mus.t=mus.bt=a.currentTime+.1;clearInterval(mus.timer);mus.timer=setInterval(musTick,120);musTick()}
 function musStop(){mus.on=false;clearInterval(mus.timer);mus.timer=null;if(mus.el)mus.el.pause()}
 function musRestart(){musStop();if(S.opt.music)musStart()}
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('advent-celvadaszat',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
@@ -625,7 +631,7 @@ function dragEnd(){if(!drag)return;const P=drag.row.parentNode,order=[...P.child
 gbox.addEventListener('pointerup',dragEnd);gbox.addEventListener('pointercancel',dragEnd);
 $('#gifts').addEventListener('change',e=>{const f=e.target.dataset.f;if(f!=null){S.fixed[+f]=e.target.checked;save()}});
 ['daily','tap','shuffle','sound','draw','music'].forEach(k=>$('#o-'+k).addEventListener('change',e=>{S.opt[k]=e.target.checked;save();if(k==='music')musRestart()}));
-$('#o-song').addEventListener('change',e=>{S.opt.song=e.target.value;save();if(S.opt.song==='own'&&!S.opt.musName)toast('Előbb tölts fel egy zenét – addig a Jingle Bells szól.');musRestart()});
+$('#o-song').addEventListener('change',e=>{S.opt.song=e.target.value;save();if(S.opt.song==='own'&&!S.opt.musName)toast('Előbb tölts fel egy zenét – addig a Diótörő szól.');musRestart()});
 $('#s-vol').addEventListener('input',e=>{S.opt.vol=+e.target.value;$('#o-vol').textContent=Math.round(S.opt.vol*100)+'%';save();if(mus.gain)musGain()});
 $('#o-goal').addEventListener('change',e=>{S.opt.goal=Math.min(100,Math.max(10,+e.target.value||80));e.target.value=S.opt.goal;save();homeBest()});
 $('#musfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{await idbSet('music',f);S.opt.musName=f.name;S.opt.song='own';S.opt.music=true;save();renderSettings();musRestart();toast('Saját zene elmentve.')}catch(err){toast('Nem sikerült elmenteni a zenét (lehet, hogy túl nagy).')}e.target.value=''});
