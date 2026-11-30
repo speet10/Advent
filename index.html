@@ -17,19 +17,19 @@
    PICTURE: maga a játéktér – két figura a színpadon, 24 céltábla-ajtó
    COLOUR and TYPE: fenyőzöld alap, meggypiros, arany, krém; KÉK SZÍN SEHOL (az a lövedéké). Mountains of Christmas + Nunito
    LAYOUT: teljes képernyő, vékony fejléc, a játéktér kitölti a többit */
-:root{--pine:#0f2419;--pine2:#1c3d2b;--red:#c8102e;--red2:#8e0b20;--gold:#f2c14e;--cream:#fff4e0;--ink:#2a1a10;color-scheme:dark}
+:root{--paper:#fffaf2;--pine:#0f2419;--pine2:#1c3d2b;--red:#c8102e;--red2:#8e0b20;--gold:#f2c14e;--cream:#fff4e0;--ink:#2a1a10;color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:radial-gradient(120% 90% at 50% 0%,#24503a 0,var(--pine) 60%,#09170f 100%);color:var(--cream);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1.5px,transparent 2px);background-size:90px 90px,150px 150px;background-position:10px 20px,60px 80px}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 Nunito,system-ui,sans-serif;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body::before{display:none;content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1.5px,transparent 2px);background-size:90px 90px,150px 150px;background-position:10px 20px,60px 80px}
 .view{position:fixed;inset:0;display:none;flex-direction:column;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
 .view.on{display:flex}
-h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.05;margin:0;color:var(--gold);text-shadow:0 3px 0 var(--red2);text-wrap:balance}
+h1,h2{font-family:'Mountains of Christmas',cursive;line-height:1.05;margin:0;color:var(--red);text-shadow:0 2px 0 #f2c14e;text-wrap:balance}
 h1{font-size:clamp(36px,7vw,64px)}h2{font-size:clamp(26px,4.5vw,40px)}
 .bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar .sp{flex:1}
-.pill{font-weight:800;background:#0006;border:1px solid #f2c14e55;border-radius:99px;padding:6px 14px;white-space:nowrap}
+.pill{font-weight:800;background:#2a1a100d;border:1px solid #c8102e33;color:var(--ink);border-radius:99px;padding:6px 14px;white-space:nowrap}
 button,.btn{font:800 16px Nunito,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:0;background:var(--red);color:var(--cream);box-shadow:0 3px 0 var(--red2);cursor:pointer}
-button.alt{background:#ffffff1a;box-shadow:none;border:1px solid #fff3}
+button.alt{background:#2a1a100d;color:var(--ink);box-shadow:none;border:1px solid #2a1a1033}
 button.gold{background:var(--gold);color:var(--ink);box-shadow:0 3px 0 #a87b1a}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 button:active{transform:translateY(2px);box-shadow:none}
@@ -43,18 +43,18 @@ button:active{transform:translateY(2px);box-shadow:none}
 .menu button{font-size:19px;min-height:64px}
 .warn{background:#c8102e33;border:1px solid #c8102e88;border-radius:12px;padding:10px 14px;font-size:14px;max-width:620px}
 /* warmup */
-.stage{flex:1;position:relative;border-radius:20px;overflow:hidden;background:radial-gradient(70% 80% at 50% 40%,#fff4e01f,#0000),repeating-linear-gradient(0deg,#0000 0 60px,#ffffff08 60px 62px)}
+.stage{flex:1;position:relative;border-radius:20px;overflow:hidden;background:#fff}
 .stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:1;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--red2) 14px 22px);border-radius:0 0 50% 0;pointer-events:none}
 .stage::before{left:0}.stage::after{right:0;transform:scaleX(-1)}
 .who{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:pop .45s cubic-bezier(.3,1.5,.6,1) both}
 .who svg{flex:1;min-height:0;height:100%;width:auto;transform-origin:50% 96%;transition:transform .6s cubic-bezier(.5,-0.4,.6,1.4),opacity .6s}
-.who .plank{display:block;width:100%;height:12px;flex:none;border-radius:6px;background:linear-gradient(#8a5a2e,#5a3a1e);box-shadow:0 6px 10px #0007}
+.who .plank{display:block;width:100%;height:12px;flex:none;border-radius:6px;background:linear-gradient(#8a5a2e,#5a3a1e);box-shadow:0 5px 8px #0003}
 .who.down svg{transform:rotate(-84deg);opacity:.35}
 .who .ok{position:absolute;top:22%;left:50%;transform:translateX(-50%) rotate(-8deg);background:var(--gold);color:var(--ink);font-weight:900;padding:4px 12px;border-radius:10px;display:none;font-size:clamp(16px,2.6vw,26px);white-space:nowrap}
 .who.down .ok{display:block}
 .who.king .plank{background:linear-gradient(#f2c14e,#a87b1a)}
 @keyframes pop{from{transform:scale(.3);opacity:0}}
-.ovl{position:fixed;inset:0;z-index:22;display:grid;place-items:center;background:#09170fe6;padding:20px}
+.ovl{position:fixed;inset:0;z-index:22;display:grid;place-items:center;background:#fffaf2f2;padding:20px}
 .ovl[hidden]{display:none}
 .res{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;max-width:640px}
 .res h1{color:var(--red);text-shadow:0 3px 0 #f2c14e88}
@@ -64,23 +64,23 @@ button:active{transform:translateY(2px);box-shadow:none}
 .ovl button.dark{background:#2a1a100d;color:var(--ink);border-color:#2a1a1033}
 .ol{max-height:86vh;overflow:auto;width:min(560px,92vw)}.ol h2{color:var(--red);text-shadow:none}
 .ol ol{padding-left:0;list-style:none;margin:10px 0 16px}.ol li{padding:8px 0;border-bottom:1px solid #2a1a101a;font-weight:700}.ol li b{color:var(--red);display:inline-block;min-width:4.2em}
-button.pill{min-height:0;box-shadow:none;color:var(--cream);font:800 16px Nunito,sans-serif}
+button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,sans-serif}
 /* advent */
 #grid{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;overflow:hidden}
 .tg{container-type:size;display:grid;place-items:center;cursor:pointer;width:var(--s,120px);height:var(--s,120px);transition:width .5s,height .5s}
 .finale{text-align:center;align-self:center}.finale h2{font-size:clamp(34px,6vw,60px)}
-.face{--d:min(92cqw,92cqh);width:var(--d);height:var(--d);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle closest-side,#fff4e0 0 38%,#c8102e 39% 47%,#fff4e0 48% 59%,#c8102e 60% 67%,#fff4e0 68% 80%,#f2c14e 81% 100%);box-shadow:0 calc(var(--d)*.03) 0 #8e0b20,0 calc(var(--d)*.06) calc(var(--d)*.08) #0009;transition:transform .3s}
+.face{--d:min(92cqw,92cqh);width:var(--d);height:var(--d);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle closest-side,#fff4e0 0 38%,#c8102e 39% 47%,#fff4e0 48% 59%,#c8102e 60% 67%,#fff4e0 68% 80%,#f2c14e 81% 100%);box-shadow:0 calc(var(--d)*.03) 0 #8e0b20,0 calc(var(--d)*.05) calc(var(--d)*.06) #0003;transition:transform .3s}
 .face b{font:900 calc(var(--d)*.27)/1 Nunito,sans-serif;color:var(--ink)}
 .tg.open .face{background:radial-gradient(circle closest-side,#2f6b45 0 84%,#f2c14e 85% 100%)}
 .tg.open b{font-size:calc(var(--d)*.15);color:var(--gold)}
 .face i{font-style:normal;font-weight:800;font-size:calc(var(--d)*.105);line-height:1.1;color:var(--cream);padding:0 14%;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tg.hit .face{transform:scale(1.15)}
 /* reveal */
-#reveal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#09170fe6;padding:20px}
+#reveal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:#fffaf2f2;padding:20px}
 #reveal[hidden]{display:none}
 .rbox{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:900px}
 .rbox svg{width:clamp(110px,20vmin,190px);height:auto}
-.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,32px) clamp(20px,5vw,56px);box-shadow:0 8px 0 var(--gold),0 20px 50px #000a}
+.card{background:#fff;border:3px solid var(--red);color:var(--ink);border-radius:22px;padding:clamp(16px,3vw,32px) clamp(20px,5vw,56px);box-shadow:0 8px 0 var(--gold),0 20px 50px #000a}
 .card small{display:block;font:700 clamp(22px,4vw,36px) 'Mountains of Christmas',cursive;color:var(--red)}
 .card strong{display:block;font:900 clamp(30px,7vw,72px)/1.05 Nunito,sans-serif;text-wrap:balance}
 .rbox p{opacity:.7;margin:6px 0 0}
@@ -90,11 +90,11 @@ button.pill{min-height:0;box-shadow:none;color:var(--cream);font:800 16px Nunito
 @keyframes rise{from{opacity:0;transform:translateY(30px) scale(.8)}}
 /* fx */
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
-.spark{position:fixed;z-index:40;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:5px solid var(--gold);pointer-events:none;animation:spark .7s ease-out forwards}
+.spark{position:fixed;z-index:40;width:70px;height:70px;margin:-35px 0 0 -35px;border-radius:50%;border:6px solid var(--red);pointer-events:none;animation:spark .7s ease-out forwards}
 @keyframes spark{from{transform:scale(.2);opacity:1}to{transform:scale(1.6);opacity:0}}
-#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;background:var(--cream);color:var(--ink);font-weight:800;padding:12px 20px;border-radius:14px;max-width:90vw;text-align:center;box-shadow:0 8px 24px #0008}
+#toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:35;background:var(--ink);color:var(--cream);font-weight:800;padding:12px 20px;border-radius:14px;max-width:90vw;text-align:center;box-shadow:0 8px 24px #0008}
 #toast[hidden]{display:none}
-#fab{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;padding:0;border-radius:50%;background:#0007;box-shadow:none;border:1px solid #fff3;display:grid;place-items:center;opacity:.55}
+#fab{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));z-index:15;width:48px;height:48px;padding:0;border-radius:50%;background:#2a1a1014;box-shadow:none;border:1px solid #2a1a1033;display:grid;place-items:center;opacity:.55}
 #fab[hidden]{display:none}
 /* settings */
 #v-settings{background:var(--cream);color:var(--ink);overflow-y:auto;display:none;gap:0}
@@ -118,7 +118,7 @@ input[type=text]{user-select:text;-webkit-user-select:text}
 .sl input{accent-color:var(--red);width:100%}.sl output{text-align:right;font-variant-numeric:tabular-nums}
 ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 /* calibration */
-#v-calib{background:#000;padding:0}
+#v-calib{background:#000;padding:0;color:var(--cream)}
 #vid{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
 #calcv{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 #calbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:min(640px,86vw);background:#000d;border:1px solid #f2c14e77;border-radius:18px;padding:14px 16px;text-align:center}
@@ -150,7 +150,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
   <div class="stage" id="stage"></div>
 </div>
 <template id="tpl-nut"><svg viewBox="0 0 120 240" aria-hidden="true">
-        <ellipse cx="60" cy="234" rx="44" ry="6" fill="#000" opacity=".4"/>
+        
         <rect x="16" y="116" width="15" height="52" rx="7" fill="#c8102e"/><rect x="89" y="116" width="15" height="52" rx="7" fill="#c8102e"/>
         <circle cx="23" cy="170" r="7" fill="#f6c9a0"/><circle cx="97" cy="170" r="7" fill="#f6c9a0"/>
         <rect x="38" y="172" width="18" height="44" fill="#fff4e0"/><rect x="64" y="172" width="18" height="44" fill="#fff4e0"/>
@@ -174,7 +174,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
         <path d="M84 12c8-12 22-4 14 10-3-7-8-9-14-6z" fill="#c8102e"/>
       </svg></template>
 <template id="tpl-king"><svg viewBox="0 0 140 240" aria-hidden="true">
-        <ellipse cx="70" cy="234" rx="50" ry="6" fill="#000" opacity=".4"/>
+        
         <path d="M104 214q34 4 26-30q-6-20 4-34" stroke="#c9a7a0" stroke-width="5" fill="none" stroke-linecap="round"/>
         <path d="M34 112q36-14 72 0l12 110H22z" fill="#c8102e"/>
         <path d="M34 112q36-14 72 0l-6 10q-30-10-60 0z" fill="#fff4e0"/>
@@ -262,7 +262,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 <div id="olist" class="ovl" hidden><div class="card ol"><h2>Már megvan</h2><ol id="olistItems"></ol><button class="gold" id="olClose">Bezárás</button></div></div>
 <canvas id="confetti"></canvas>
 <div id="toast" hidden></div>
-<button id="fab" aria-label="Menü"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff4e0" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button id="fab" aria-label="Menü"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 
 <script>
 {
@@ -474,15 +474,15 @@ let calMode='menu',scene='black',tmp=[];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function stillBox(){const W=innerWidth,H=innerHeight,s=Math.min(W/still.width,H/still.height),dw=still.width*s,dh=still.height*s;return{ox:(W-dw)/2,oy:(H-dh)/2,dw,dh}}
 function drawCal(){const d=devicePixelRatio||1,W=innerWidth,H=innerHeight;cc.width=W*d;cc.height=H*d;cctx.setTransform(d,0,0,d,0,0);
-  cctx.fillStyle=scene==='cream'?'#fff4e0':'#000';cctx.fillRect(0,0,W,H);
+  cctx.fillStyle=scene==='cream'||scene==='test'?'#fffaf2':'#000';cctx.fillRect(0,0,W,H);
   if(scene==='frame'){cctx.strokeStyle='#f2c14e';cctx.lineWidth=18;cctx.strokeRect(9,9,W-18,H-18)}
   else if(scene==='marks'){cctx.fillStyle='#fff';const s=Math.min(W,H)*.12;for(const[fx,fy]of MARKS)cctx.fillRect(fx*W-s/2,fy*H-s/2,s,s)}
   else if(scene==='still'&&still.width){const b=stillBox();cctx.drawImage(still,b.ox,b.oy,b.dw,b.dh);cctx.strokeStyle=cctx.fillStyle='#f2c14e';cctx.lineWidth=3;cctx.beginPath();
     tmp.forEach((p,i)=>{const x=b.ox+p[0]*b.dw,y=b.oy+p[1]*b.dh;i?cctx.lineTo(x,y):cctx.moveTo(x,y)});if(tmp.length===4)cctx.closePath();cctx.stroke();
     tmp.forEach(p=>{cctx.beginPath();cctx.arc(b.ox+p[0]*b.dw,b.oy+p[1]*b.dh,8,0,7);cctx.fill()})}
-  else if(scene==='test'){cctx.strokeStyle='#3a3a3a';cctx.lineWidth=2;for(let i=1;i<6;i++){cctx.beginPath();cctx.moveTo(W*i/6,0);cctx.lineTo(W*i/6,H);cctx.stroke()}for(let i=1;i<4;i++){cctx.beginPath();cctx.moveTo(0,H*i/4);cctx.lineTo(W,H*i/4);cctx.stroke()}
-    const now=performance.now();calHits=calHits.filter(h=>now-h.t<5000);cctx.strokeStyle='#f2c14e';cctx.lineWidth=7;for(const h of calHits){cctx.beginPath();cctx.arc(h.x*W,h.y*H,38,0,7);cctx.stroke()}
-    cctx.fillStyle='#fff4e0';cctx.font='800 16px Nunito,sans-serif';cctx.fillText(`Legnagyobb kék folt: ${diag.big} px · küszöb: ${S.cam.minPx} px · kék pixelek: ${diag.raw} · felbontás: ${PW}×${PH}`,20,H-20)}}
+  else if(scene==='test'){cctx.strokeStyle='#e4dccd';cctx.lineWidth=2;for(let i=1;i<6;i++){cctx.beginPath();cctx.moveTo(W*i/6,0);cctx.lineTo(W*i/6,H);cctx.stroke()}for(let i=1;i<4;i++){cctx.beginPath();cctx.moveTo(0,H*i/4);cctx.lineTo(W,H*i/4);cctx.stroke()}
+    const now=performance.now();calHits=calHits.filter(h=>now-h.t<5000);cctx.strokeStyle='#c8102e';cctx.lineWidth=7;for(const h of calHits){cctx.beginPath();cctx.arc(h.x*W,h.y*H,38,0,7);cctx.stroke()}
+    cctx.fillStyle='#2a1a10';cctx.font='800 16px Nunito,sans-serif';cctx.fillText(`Legnagyobb kék folt: ${diag.big} px · küszöb: ${S.cam.minPx} px · kék pixelek: ${diag.raw} · felbontás: ${PW}×${PH}`,20,H-20)}}
 function snapshot(){const vw=video.videoWidth,vh=video.videoHeight;still.width=720;still.height=Math.round(720*vh/vw);sctx.drawImage(video,0,0,still.width,still.height)}
 async function grab(n){const GW=320,GH=Math.round(GW*video.videoHeight/video.videoWidth);gc.width=GW;gc.height=GH;const acc=new Float32Array(GW*GH);
   for(let k=0;k<n;k++){gctx.drawImage(video,0,0,GW,GH);const d=gctx.getImageData(0,0,GW,GH).data;for(let i=0,j=0;i<acc.length;i++,j+=4)acc[i]+=(d[j]*.3+d[j+1]*.59+d[j+2]*.11)/n;await wait(90)}
@@ -492,7 +492,7 @@ function calUI(msg){const box=$('#calbox');box.hidden=false;box.classList.toggle
   if(calMode==='menu'){m=m||`${st} Az automatikus kalibrálásnál a kép elsötétül és 4 fehér jel villan fel – közben ne mozdítsd a telefont.`;b=[['auto','Automatikus kalibrálás','gold'],['manual','Kézi, fotóról','alt'],['color','Lövedék színe','alt'],['test','Teszt','alt'],['done','Kész','']]}
   else if(calMode==='corners'){m=`Koppints a fotón az arany keret ${['bal felső','jobb felső','jobb alsó','bal alsó'][tmp.length]} sarkára (${tmp.length+1}/4).`;b=[['menu','Mégse','alt']]}
   else if(calMode==='color'){m='Koppints a fotón a falra tapadt kék lövedékre.';b=[['menu','Mégse','alt']]}
-  else if(calMode==='test'){m='Lőj a falra! Ahol a kamera a lövedéket látja, ott arany kör jelenik meg.';b=[['less','Kevésbé érzékeny','alt'],['more','Érzékenyebb','alt'],['menu','Vissza','alt'],['done','Kész','gold']]}
+  else if(calMode==='test'){m='Lőj a falra! Ahol a kamera a lövedéket látja, ott piros kör jelenik meg.';b=[['less','Kevésbé érzékeny','alt'],['more','Érzékenyebb','alt'],['menu','Vissza','alt'],['done','Kész','gold']]}
   $('#calmsg').textContent=m;$('#calbtns').innerHTML=b.map(([c,t,k])=>`<button class="${k}" data-c="${c}">${t}</button>`).join('')}
 function hideBox(){$('#calbox').hidden=true}
 async function ensureCam(){if(stream)return true;const ok=await camStart();if(!ok){calMode='menu';calUI('A kamera nem indult el. Az oldalt HTTPS-címről, Safariban nyisd meg, és engedélyezd a kamerát.')}return ok}
