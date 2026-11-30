@@ -108,9 +108,11 @@ button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,s
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 label.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700}
 label.chk input{width:22px;height:22px;accent-color:var(--red)}
-.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
-.gifts .gr{display:flex;align-items:center;gap:8px;font-weight:900}.gifts .fx{display:flex;align-items:center;gap:4px;font-size:14px;min-height:44px}.gifts .fx input{width:20px;height:20px;accent-color:var(--red)}
-.gifts .gr span{width:2.2em;text-align:right;color:var(--red)}
+.gifts{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.gifts .gr{display:flex;align-items:center;gap:8px;font-weight:900}.gifts .fx{display:flex;align-items:center;gap:4px;font-size:14px;min-height:44px}.gifts .fx{flex:none}.gifts .fx input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--red)}
+.gifts .hd{flex:none;width:44px;height:44px;display:grid;place-items:center;touch-action:none;cursor:grab;color:#2a1a1080;border-radius:10px}.gifts .hd:active{background:#2a1a1012}
+.gifts .gr{border-radius:12px;background:#fffaf2}.gifts .gr.drag{position:relative;z-index:5;background:#fff;box-shadow:0 10px 26px #0004}
+.gifts .gr .no{width:2.2em;text-align:right;color:var(--red)}
 input[type=text],textarea,select{font:16px Nunito,sans-serif;width:100%;padding:10px 12px;border-radius:10px;border:1px solid #2a1a1040;background:#fff;color:var(--ink)}
 .gifts input.done{background:#e9f3ea}
 textarea{min-height:120px;user-select:text;-webkit-user-select:text}
@@ -218,7 +220,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
   </section>
   <section>
     <h3>Ajándékok</h3>
-    <p>Mentés automatikus. A zöld mezők ajándékát már megkapta. A „fix” pipával jelölt ajándék mindig a saját napján jön (pl. a 6. a 6. ajtó mögött), a többit a játék sorsolja.</p>
+    <p>A sorrendet a bal oldali pöttyös fogantyúval, ujjal fel-le húzva tudod változtatni. Mentés automatikus. A zöld mezők ajándékát már megkapta. A „fix” pipával jelölt ajándék mindig a saját napján jön (pl. a 6. a 6. ajtó mögött), a többit a játék sorsolja.</p>
     <div class="gifts" id="gifts"></div>
     <p style="margin-top:14px"><b>Teljes lista beillesztése</b> – soronként egy ajándék, a sorszám elhagyható:</p>
     <textarea id="paste" placeholder="1. 👵🥇&#10;2. 🍐🌾"></textarea>
@@ -556,9 +558,27 @@ function renderSettings(){camUI();
   slider('min','minPx',v=>v+' px');slider('per','persist',v=>v+' ms');slider('sat','sMin',v=>Math.round(v*100)+'%');
   $('#o-hue').textContent=`${Math.round(S.cam.hMin)}–${Math.round(S.cam.hMax)}°`;
   const used=new Set(Object.values(S.assign).map(Number));
-  $('#gifts').innerHTML=S.gifts.map((g,i)=>`<div class="gr"><span>${i+1}.</span><input type="text" data-i="${i}" class="${used.has(i)?'done':''}" value="${esc(g)}"><label class="fx"><input type="checkbox" data-f="${i}"${S.fixed[i]?' checked':''}>fix</label></div>`).join('');
+  $('#gifts').innerHTML=S.gifts.map((g,i)=>`<div class="gr" data-i="${i}"><span class="hd" aria-label="Húzd a sorrendhez"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="5" r="1.7"/><circle cx="7" cy="10" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="7" cy="15" r="1.7"/><circle cx="13" cy="15" r="1.7"/></svg></span><span class="no">${i+1}.</span><input type="text" data-i="${i}" class="${used.has(i)?'done':''}" value="${esc(g)}"><label class="fx"><input type="checkbox" data-f="${i}"${S.fixed[i]?' checked':''}>fix</label></div>`).join('');
   ['daily','tap','shuffle','sound','draw'].forEach(k=>{$('#o-'+k).checked=!!S.opt[k]});$('#o-auto').value=String(S.opt.auto);$('#o-rounds').value=String(S.opt.rounds)}
 $('#gifts').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){S.gifts[+i]=e.target.value;save()}});
+let drag=null;
+const gbox=$('#gifts'),scr=$('#v-settings');
+function dragStep(){const row=drag.row,P=row.parentNode;
+  for(;;){const n=row.nextElementSibling;if(!n)break;const r=n.getBoundingClientRect();if(drag.cy<=r.top+r.height/2)break;const o=row.offsetTop;P.insertBefore(n,row);drag.y+=row.offsetTop-o}
+  for(;;){const q=row.previousElementSibling;if(!q)break;const r=q.getBoundingClientRect();if(drag.cy>=r.top+r.height/2)break;const o=row.offsetTop;P.insertBefore(row,q);drag.y+=row.offsetTop-o}
+  row.style.transform=`translateY(${drag.cy-drag.y}px)`;[...P.children].forEach((c,k)=>{c.querySelector('.no').textContent=(k+1)+'.'})}
+function dragScroll(){if(!drag)return;const r=scr.getBoundingClientRect(),z=80;let v=0;
+  if(drag.cy<r.top+z)v=-Math.ceil((r.top+z-drag.cy)/5);else if(drag.cy>r.bottom-z)v=Math.ceil((drag.cy-(r.bottom-z))/5);
+  if(v){const b=scr.scrollTop;scr.scrollTop+=v;const d=scr.scrollTop-b;if(d){drag.y-=d;dragStep()}}requestAnimationFrame(dragScroll)}
+gbox.addEventListener('pointerdown',e=>{const h=e.target.closest('.hd');if(!h)return;e.preventDefault();const row=h.closest('.gr');
+  drag={row,y:e.clientY,cy:e.clientY};row.classList.add('drag');try{h.setPointerCapture(e.pointerId)}catch(_){}requestAnimationFrame(dragScroll)});
+gbox.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();drag.cy=e.clientY;dragStep()});
+function dragEnd(){if(!drag)return;const P=drag.row.parentNode,order=[...P.children].map(r=>+r.dataset.i);drag.row.classList.remove('drag');drag.row.style.transform='';drag=null;
+  if(order.every((v,k)=>v===k))return;
+  const G=S.gifts.slice(),F=S.fixed.slice();S.gifts=order.map(i=>G[i]);S.fixed=order.map(i=>F[i]);
+  for(const n in S.assign){S.assign[n]=order.indexOf(+S.assign[n])}
+  save();renderSettings();toast('Új sorrend elmentve.')}
+gbox.addEventListener('pointerup',dragEnd);gbox.addEventListener('pointercancel',dragEnd);
 $('#gifts').addEventListener('change',e=>{const f=e.target.dataset.f;if(f!=null){S.fixed[+f]=e.target.checked;save()}});
 ['daily','tap','shuffle','sound','draw'].forEach(k=>$('#o-'+k).addEventListener('change',e=>{S.opt[k]=e.target.checked;save()}));
 $('#o-auto').addEventListener('change',e=>{S.opt.auto=+e.target.value;save()});
