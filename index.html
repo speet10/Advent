@@ -123,7 +123,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 #calcv{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 #calbox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;width:min(640px,86vw);background:#000d;border:1px solid #f2c14e77;border-radius:18px;padding:14px 16px;text-align:center}
 #calbox.top{top:max(14px,env(safe-area-inset-top));transform:translateX(-50%)}
-#calbox[hidden]{display:none}#calbox .row{justify-content:center}
+#calbox{pointer-events:none}#calbox button{pointer-events:auto}#calbox[hidden]{display:none}#calbox .row{justify-content:center}
 #calmsg{font-weight:800;font-size:17px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:600px){.sl{grid-template-columns:7em minmax(0,1fr) 3.5em}}
@@ -197,7 +197,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
       </svg></template>
 
 <div class="view" id="v-advent">
-  <div class="bar"><h2>Adventi célvadászat</h2><span class="sp"></span><span class="pill camdot">Kamera</span><button class="pill" id="acount"></button></div>
+  <div class="bar"><h2>Adventi célvadászat</h2><span class="sp"></span><span class="pill camdot">Kamera</span><button class="pill" id="acount"></button><button class="alt" id="aReset">Napok visszaállítása</button></div>
   <div id="grid"></div>
 </div>
 
@@ -207,7 +207,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
     <h3>Kamerás találatfelismerés</h3>
     <p id="camstat"></p>
     <div class="row"><button id="camon">Kamera indítása</button><button class="alt" id="camoff">Leállítás</button><button class="alt" data-go="calib">Kalibrálás</button></div>
-    <div class="sl"><span>Min. folt méret</span><input type="range" id="s-min" min="2" max="40" step="1"><output id="o-min"></output></div>
+    <div class="sl"><span>Min. folt méret</span><input type="range" id="s-min" min="1" max="60" step="1"><output id="o-min"></output></div>
     <div class="sl"><span>Tartási idő</span><input type="range" id="s-per" min="120" max="1200" step="20"><output id="o-per"></output></div>
     <div class="sl"><span>Szín telítettség</span><input type="range" id="s-sat" min="0.15" max="0.9" step="0.01"><output id="o-sat"></output></div>
     <div class="sl"><span>Árnyalat (fok)</span><span id="o-hue"></span><span></span></div>
@@ -378,6 +378,8 @@ function fitGrid(){const g=$('#grid'),n=g.querySelectorAll('.tg').length;if(!n)r
   g.style.setProperty('--s',Math.floor(Math.min(best,gh*.9))+'px')}
 $('#acount').addEventListener('click',()=>{const L=Object.entries(S.opened).sort((a,b)=>a[1]-b[1]);
   $('#olistItems').innerHTML=L.length?L.map(([n])=>`<li><b>${n}. nap</b>${esc(S.gifts[n-1])}</li>`).join(''):'<li>Még egy ajándék sincs kinyitva.</li>';$('#olist').hidden=false});
+let aArm=null;$('#aReset').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.arm){delete b.dataset.arm;b.textContent='Napok visszaállítása';S.opened={};save();renderGrid();toast('Mind a 24 nap újra zárva.');return}
+  b.dataset.arm='1';b.textContent='Biztos? Koppints újra';clearTimeout(aArm);aArm=setTimeout(()=>{delete b.dataset.arm;b.textContent='Napok visszaállítása'},3500)});
 $('#olClose').addEventListener('click',()=>{$('#olist').hidden=true});
 function allowed(n){if(!S.opt.daily)return true;const d=new Date(),m=d.getMonth();if(m===11)return n<=d.getDate();return m!==10}
 let revAt=0,revT=null;
@@ -405,7 +407,7 @@ document.addEventListener('pointerdown',e=>{if(!S.opt.tap)return;const t=e.targe
 
 /* ---------- camera detection ---------- */
 const video=$('#vid'),pc=document.createElement('canvas'),pctx=pc.getContext('2d',{willReadFrequently:true});
-let stream=null,PW=0,PH=0,bg=null,roi=null,Hm=null,frames=0,cands=[],fired=[],procT=null,mask=null,lab=null,stk=null,lastData=null,lastBlobs=[],lastCamHit=0,calHits=[];
+let diag={raw:0,big:0},stream=null,PW=0,PH=0,bg=null,roi=null,Hm=null,frames=0,cands=[],fired=[],procT=null,mask=null,lab=null,stk=null,lastData=null,lastBlobs=[],lastCamHit=0,calHits=[];
 function camUI(){$$('.camdot').forEach(e=>{e.classList.toggle('live',!!stream);e.textContent=stream?'Kamera figyel':'Kamera ki'});
   const st=$('#camstat');if(st)st.textContent=stream?(S.cam.corners?'A kamera fut és kalibrálva van.':'A kamera fut, de még nincs kalibrálva.'):(S.cam.corners?'Kalibrálva, a kamera most ki van kapcsolva. Játék indításakor automatikusan elindul.':'A kamera ki van kapcsolva, kalibrálás még nincs.')}
 async function camStart(){
@@ -417,7 +419,12 @@ async function camStart(){
   if(!video.videoWidth)await new Promise(r=>{video.onloadedmetadata=r;setTimeout(r,2500)});
   initProc();clearInterval(procT);procT=setInterval(proc,80);camUI();return true}
 function camStop(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}clearInterval(procT);procT=null;camUI()}
-function initProc(){const ar=(video.videoWidth||16)/(video.videoHeight||9);PW=192;PH=Math.max(60,Math.round(PW/ar));pc.width=PW;pc.height=PH;const N=PW*PH;
+let crop={sx:0,sy:0,sw:16,sh:9},VW=0,VH=0;
+function initProc(){VW=video.videoWidth||16;VH=video.videoHeight||9;const c=S.cam.corners;
+  if(c&&c.length===4){const xs=c.map(p=>p[0]),ys=c.map(p=>p[1]),mx=.03;const x0=Math.max(0,Math.min(...xs)-mx),x1=Math.min(1,Math.max(...xs)+mx),y0=Math.max(0,Math.min(...ys)-mx),y1=Math.min(1,Math.max(...ys)+mx);
+    crop=x1-x0>.05&&y1-y0>.05?{sx:x0*VW,sy:y0*VH,sw:(x1-x0)*VW,sh:(y1-y0)*VH}:{sx:0,sy:0,sw:VW,sh:VH}}else crop={sx:0,sy:0,sw:VW,sh:VH};
+  PW=Math.max(64,Math.min(480,Math.round(crop.sw)));PH=Math.max(36,Math.round(PW*crop.sh/crop.sw));if(PW*PH>200000){PH=Math.round(200000/PW)}
+  pc.width=PW;pc.height=PH;const N=PW*PH;
   bg=new Float32Array(N);mask=new Uint8Array(N);lab=new Int32Array(N);stk=new Int32Array(N);frames=0;cands=[];fired=[];buildRoi()}
 function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}
   for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];const d=A[c][c];if(Math.abs(d)<1e-12)return null;
@@ -425,18 +432,19 @@ function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[
   return b.map((v,i)=>v/A[i][i])}
 function apply(h,x,y){const w=h[6]*x+h[7]*y+1;return[(h[0]*x+h[1]*y+h[2])/w,(h[3]*x+h[4]*y+h[5])/w]}
 function buildRoi(){const c=S.cam.corners;Hm=(c&&c.length===4)?homog(c,[[0,0],[1,0],[1,1],[0,1]]):null;if(!PW)return;roi=new Uint8Array(PW*PH);
-  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){let ok=1;if(Hm){const[u,v]=apply(Hm,(x+.5)/PW,(y+.5)/PH);ok=(u>=-.03&&u<=1.03&&v>=-.03&&v<=1.03)?1:0}roi[y*PW+x]=ok}}
+  for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){let ok=1;if(Hm){const[nx,ny]=toNorm(x,y);const[u,v]=apply(Hm,nx,ny);ok=(u>=-.03&&u<=1.03&&v>=-.03&&v<=1.03)?1:0}roi[y*PW+x]=ok}}
+function toNorm(x,y){return[(crop.sx+(x+.5)/PW*crop.sw)/VW,(crop.sy+(y+.5)/PH*crop.sh)/VH]}
 function hsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
   if(d>0){if(mx===r)h=60*(((g-b)/d)%6);else if(mx===g)h=60*((b-r)/d+2);else h=60*((r-g)/d+4)}if(h<0)h+=360;return[h,mx?d/mx:0,mx]}
 function proc(){
   if(!stream||video.readyState<2||!video.videoWidth)return;
-  if(Math.abs(video.videoWidth/video.videoHeight-PW/PH)>.06)initProc();
-  pctx.drawImage(video,0,0,PW,PH);const d=pctx.getImageData(0,0,PW,PH).data;lastData=d;
+  if(video.videoWidth!==VW||video.videoHeight!==VH)initProc();
+  pctx.drawImage(video,crop.sx,crop.sy,crop.sw,crop.sh,0,0,PW,PH);const d=pctx.getImageData(0,0,PW,PH).data;lastData=d;
   const N=PW*PH,{hMin,hMax,sMin,vMin}=S.cam,learn=frames<14;frames++;
-  for(let i=0,j=0;i<N;i++,j+=4){let b=0;
-    if(roi[i]){const[h,s,v]=hsv(d[j],d[j+1],d[j+2]);if(v>=vMin&&s>=sMin&&h>=hMin&&h<=hMax)b=1}
+  let raw=0;for(let i=0,j=0;i<N;i++,j+=4){let b=0;
+    if(roi[i]){const[h,s,v]=hsv(d[j],d[j+1],d[j+2]);if(v>=vMin&&s>=sMin&&h>=hMin&&h<=hMax){b=1;raw++}}
     const k=bg[i];mask[i]=(b&&k<.5&&!learn)?1:0;bg[i]=k+(b-k)*(learn?.3:(b?.012:.08))}
-  lastBlobs=flood(mask,PW,PH,S.cam.minPx,PW*PH*.03);track(lastBlobs);if(view==='calib'&&scene==='test')drawCal()}
+  const all=flood(mask,PW,PH,1,PW*PH*.03);lastBlobs=all.filter(o=>o.n>=S.cam.minPx);diag={raw,big:all.reduce((m,o)=>Math.max(m,o.n),0)};track(lastBlobs);if(view==='calib'&&scene==='test')drawCal()}
 function flood(m,W,H,minPx,maxPx){const L=new Int32Array(m.length),st=new Int32Array(m.length),out=[];let id=0;
   for(let i=0;i<m.length;i++){if(!m[i]||L[i])continue;id++;let sp=0,n=0,sx=0,sy=0;st[sp++]=i;L[i]=id;
     while(sp){const p=st[--sp],x=p%W,y=(p/W)|0;n++;sx+=x;sy+=y;
@@ -448,10 +456,10 @@ function flood(m,W,H,minPx,maxPx){const L=new Int32Array(m.length),st=new Int32A
   return out}
 function relearn(){frames=0;cands=[]}
 function track(bl){const now=performance.now();
-  for(const b of bl){const f=fired.find(f=>Math.hypot(f.x-b.x,f.y-b.y)<9);if(f){f.seen=now;continue}
-    let c=cands.find(c=>Math.hypot(c.x-b.x,c.y-b.y)<6);
+  for(const b of bl){const R=PW*.035,f=fired.find(f=>Math.hypot(f.x-b.x,f.y-b.y)<R*1.4);if(f){f.seen=now;continue}
+    let c=cands.find(c=>Math.hypot(c.x-b.x,c.y-b.y)<R);
     if(!c){c={x:b.x,y:b.y,first:now,seen:now};cands.push(c)}else{c.x=(c.x+b.x)/2;c.y=(c.y+b.y)/2;c.seen=now}
-    if(now-c.first>=S.cam.persist){c.dead=1;fired.push({x:c.x,y:c.y,seen:now});camHit(c.x/PW,c.y/PH,now)}}
+    if(now-c.first>=S.cam.persist){c.dead=1;fired.push({x:c.x,y:c.y,seen:now});const[nx,ny]=toNorm(c.x,c.y);camHit(nx,ny,now)}}
   cands=cands.filter(c=>!c.dead&&now-c.seen<250);fired=fired.filter(f=>now-f.seen<1500)}
 function camHit(nx,ny,now){
   if(view==='calib'){if(calMode==='test'&&Hm){const[u,v]=apply(Hm,nx,ny);calHits.push({x:u,y:v,t:now});sndHit()}return}
@@ -474,17 +482,17 @@ function drawCal(){const d=devicePixelRatio||1,W=innerWidth,H=innerHeight;cc.wid
     tmp.forEach(p=>{cctx.beginPath();cctx.arc(b.ox+p[0]*b.dw,b.oy+p[1]*b.dh,8,0,7);cctx.fill()})}
   else if(scene==='test'){cctx.strokeStyle='#3a3a3a';cctx.lineWidth=2;for(let i=1;i<6;i++){cctx.beginPath();cctx.moveTo(W*i/6,0);cctx.lineTo(W*i/6,H);cctx.stroke()}for(let i=1;i<4;i++){cctx.beginPath();cctx.moveTo(0,H*i/4);cctx.lineTo(W,H*i/4);cctx.stroke()}
     const now=performance.now();calHits=calHits.filter(h=>now-h.t<5000);cctx.strokeStyle='#f2c14e';cctx.lineWidth=7;for(const h of calHits){cctx.beginPath();cctx.arc(h.x*W,h.y*H,38,0,7);cctx.stroke()}
-    cctx.fillStyle='#fff4e0';cctx.font='800 16px Nunito,sans-serif';cctx.fillText(`Kék foltok most: ${lastBlobs.length}`,20,H-20)}}
+    cctx.fillStyle='#fff4e0';cctx.font='800 16px Nunito,sans-serif';cctx.fillText(`Legnagyobb kék folt: ${diag.big} px · küszöb: ${S.cam.minPx} px · kék pixelek: ${diag.raw} · felbontás: ${PW}×${PH}`,20,H-20)}}
 function snapshot(){const vw=video.videoWidth,vh=video.videoHeight;still.width=720;still.height=Math.round(720*vh/vw);sctx.drawImage(video,0,0,still.width,still.height)}
 async function grab(n){const GW=320,GH=Math.round(GW*video.videoHeight/video.videoWidth);gc.width=GW;gc.height=GH;const acc=new Float32Array(GW*GH);
   for(let k=0;k<n;k++){gctx.drawImage(video,0,0,GW,GH);const d=gctx.getImageData(0,0,GW,GH).data;for(let i=0,j=0;i<acc.length;i++,j+=4)acc[i]+=(d[j]*.3+d[j+1]*.59+d[j+2]*.11)/n;await wait(90)}
   return{acc,GW,GH}}
-function calUI(msg){const box=$('#calbox');box.hidden=false;box.classList.toggle('top',calMode==='test');let m=msg,b=[];
+function calUI(msg){const box=$('#calbox');box.hidden=false;box.classList.toggle('top',calMode==='test'||calMode==='color');let m=msg,b=[];
   const st=`${S.cam.corners?'A kép kalibrálva van.':'Még nincs kalibrálva.'} Lövedék színe: ${Math.round(S.cam.hMin)}–${Math.round(S.cam.hMax)}°.`;
   if(calMode==='menu'){m=m||`${st} Az automatikus kalibrálásnál a kép elsötétül és 4 fehér jel villan fel – közben ne mozdítsd a telefont.`;b=[['auto','Automatikus kalibrálás','gold'],['manual','Kézi, fotóról','alt'],['color','Lövedék színe','alt'],['test','Teszt','alt'],['done','Kész','']]}
   else if(calMode==='corners'){m=`Koppints a fotón az arany keret ${['bal felső','jobb felső','jobb alsó','bal alsó'][tmp.length]} sarkára (${tmp.length+1}/4).`;b=[['menu','Mégse','alt']]}
   else if(calMode==='color'){m='Koppints a fotón a falra tapadt kék lövedékre.';b=[['menu','Mégse','alt']]}
-  else if(calMode==='test'){m='Lőj a falra! Ahol a kamera a lövedéket látja, ott arany kör jelenik meg.';b=[['menu','Vissza','alt'],['done','Kész','gold']]}
+  else if(calMode==='test'){m='Lőj a falra! Ahol a kamera a lövedéket látja, ott arany kör jelenik meg.';b=[['less','Kevésbé érzékeny','alt'],['more','Érzékenyebb','alt'],['menu','Vissza','alt'],['done','Kész','gold']]}
   $('#calmsg').textContent=m;$('#calbtns').innerHTML=b.map(([c,t,k])=>`<button class="${k}" data-c="${c}">${t}</button>`).join('')}
 function hideBox(){$('#calbox').hidden=true}
 async function ensureCam(){if(stream)return true;const ok=await camStart();if(!ok){calMode='menu';calUI('A kamera nem indult el. Az oldalt HTTPS-címről, Safariban nyisd meg, és engedélyezd a kamerát.')}return ok}
@@ -500,21 +508,31 @@ async function autoCal(){if(!await ensureCam())return;hideBox();scene='black';dr
   const tl=pick(p=>-p[0]-p[1]),br=pick(p=>p[0]+p[1]),tr=pick(p=>p[0]-p[1]),blc=pick(p=>p[1]-p[0]);
   if(new Set([tl,tr,br,blc]).size<4)return fail('A jelek elhelyezkedése szokatlan. Próbáld újra, vagy kalibrálj kézzel.');
   const inv=homog(MARKS,[tl,tr,br,blc]);if(!inv)return fail('Nem sikerült kiszámolni a kalibrálást. Próbáld újra.');
-  S.cam.corners=[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>apply(inv,x,y));save();buildRoi();relearn();sndHit();
+  S.cam.corners=[[0,0],[1,0],[1,1],[0,1]].map(([x,y])=>apply(inv,x,y));save();initProc();relearn();sndHit();
   calMode='menu';calUI('Kész az automatikus kalibrálás. Következő lépés: Lövedék színe, aztán Teszt.')}
 async function manualCal(){if(!await ensureCam())return;hideBox();scene='frame';drawCal();await wait(1000);snapshot();tmp=[];calMode='corners';scene='still';drawCal();calUI()}
 async function colorCal(){if(!await ensureCam())return;hideBox();scene='cream';drawCal();await wait(1000);snapshot();calMode='color';scene='still';drawCal();calUI()}
 function testCal(){if(!S.cam.corners){calUI('Előbb kalibrálj.');return}calMode='test';scene='test';calHits=[];relearn();drawCal();calUI()}
 $('#calbtns').addEventListener('click',e=>{const c=e.target.closest('[data-c]');if(!c)return;const k=c.dataset.c;
   if(k==='auto')autoCal();else if(k==='manual')manualCal();else if(k==='color')colorCal();else if(k==='test')testCal();
+  else if(k==='more'||k==='less'){const up=k==='more';S.cam.minPx=Math.max(1,Math.round(S.cam.minPx*(up?.6:1.6)));S.cam.sMin=Math.min(.9,Math.max(.12,+(S.cam.sMin+(up?-.05:.05)).toFixed(2)));S.cam.vMin=Math.min(.6,Math.max(.05,+(S.cam.vMin+(up?-.03:.03)).toFixed(2)));save();relearn();calUI(`${up?'Érzékenyebb':'Kevésbé érzékeny'} lett: min. folt ${S.cam.minPx} px, telítettség ${Math.round(S.cam.sMin*100)}%.`)}
   else if(k==='menu'){calMode='menu';scene='black';tmp=[];drawCal();calUI()}else if(k==='done')show(S.cam.corners?'warm':'home')});
 cc.addEventListener('pointerdown',e=>{if(scene!=='still')return;const b=stillBox(),x=(e.clientX-b.ox)/b.dw,y=(e.clientY-b.oy)/b.dh;if(x<0||x>1||y<0||y>1)return;
-  if(calMode==='corners'){tmp.push([x,y]);if(tmp.length===4){S.cam.corners=tmp.slice();save();buildRoi();relearn();tmp=[];calMode='menu';scene='black';drawCal();calUI('Sarkok elmentve. Következő lépés: Lövedék színe, aztán Teszt.');return}drawCal();calUI();return}
-  if(calMode==='color'){const px=Math.round(x*still.width),py=Math.round(y*still.height),d=sctx.getImageData(Math.max(0,px-2),Math.max(0,py-2),5,5).data;let r=0,g=0,bb=0,n=0;
-    for(let j=0;j<d.length;j+=4){r+=d[j];g+=d[j+1];bb+=d[j+2];n++}const[h,s,v]=hsv(r/n,g/n,bb/n);
-    if(s<.15){calUI('Ez a pont nem tűnik színesnek. Koppints pontosan a lövedékre.');return}
-    S.cam.hMin=Math.max(0,h-24);S.cam.hMax=Math.min(360,h+24);S.cam.sMin=Math.max(.2,+(s*.55).toFixed(2));S.cam.vMin=Math.max(.08,+(v*.4).toFixed(2));save();relearn();
-    calMode='menu';scene='black';drawCal();calUI(`Lövedék színe elmentve (${Math.round(h)}°). Jöhet a Teszt.`)}});
+  if(calMode==='corners'){tmp.push([x,y]);if(tmp.length===4){S.cam.corners=tmp.slice();save();initProc();relearn();tmp=[];calMode='menu';scene='black';drawCal();calUI('Sarkok elmentve. Következő lépés: Lövedék színe, aztán Teszt.');return}drawCal();calUI();return}
+  if(calMode==='color'){const SW=still.width,SH=still.height,px=Math.round(x*SW),py=Math.round(y*SH),R=14,x0=Math.max(0,px-R),y0=Math.max(0,py-R),ww=Math.min(SW,px+R+1)-x0,hh=Math.min(SH,py+R+1)-y0;
+    const d=sctx.getImageData(x0,y0,ww,hh).data;let best=-1,bs=0;
+    for(let j=0;j<d.length;j+=4){const[h,s2]=hsv(d[j],d[j+1],d[j+2]);const sc=(h>=160&&h<=290?1:.3)*s2;if(sc>bs){bs=sc;best=j}}
+    if(best<0||bs<.18){calUI('Itt nem látok színes pontot. Koppints pontosan a lövedékre (nagyíthatod a képet a telefon közelebb vitelével).');return}
+    const[h0,s0]=hsv(d[best],d[best+1],d[best+2]);let r=0,g=0,bb=0,n=0;
+    for(let j=0;j<d.length;j+=4){const[h,s2]=hsv(d[j],d[j+1],d[j+2]);if(Math.abs(h-h0)<22&&s2>s0*.6){r+=d[j];g+=d[j+1];bb+=d[j+2];n++}}
+    const[h,s1,v]=hsv(r/n,g/n,bb/n);
+    S.cam.hMin=Math.max(0,h-26);S.cam.hMax=Math.min(360,h+26);S.cam.sMin=Math.max(.15,+(s1*.5).toFixed(2));S.cam.vMin=Math.max(.06,+(v*.35).toFixed(2));
+    // grow region in still to estimate dart size
+    const all=sctx.getImageData(0,0,SW,SH).data,seen=new Uint8Array(SW*SH),bi=best/4,sx0=x0+bi%ww,sy0=y0+Math.floor(bi/ww),st=[sy0*SW+sx0];seen[st[0]]=1;let area=0;
+    while(st.length&&area<6000){const p=st.pop(),j=p*4,[hh2,ss2,vv2]=hsv(all[j],all[j+1],all[j+2]);if(!(hh2>=S.cam.hMin&&hh2<=S.cam.hMax&&ss2>=S.cam.sMin&&vv2>=S.cam.vMin))continue;area++;
+      const xx=p%SW,yy=(p/SW)|0;for(const q of[xx>0?p-1:-1,xx<SW-1?p+1:-1,yy>0?p-SW:-1,yy<SH-1?p+SW:-1])if(q>=0&&!seen[q]){seen[q]=1;st.push(q)}}
+    if(stream)initProc();const ratio=(PW/crop.sw)/(SW/VW);S.cam.minPx=Math.max(1,Math.min(200,Math.round(area*ratio*ratio*.3)));
+    save();relearn();calMode='menu';scene='black';drawCal();calUI(`Lövedék elmentve: szín ${Math.round(h)}°, méret kb. ${Math.round(area*ratio*ratio)} px – küszöb ${S.cam.minPx} px. Jöhet a Teszt.`)}});
 addEventListener('resize',()=>{if(view==='calib')drawCal()});
 
 /* ---------- settings ---------- */
