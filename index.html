@@ -382,9 +382,22 @@ $('#fab').addEventListener('click',()=>show('home'));
 let ac=null;
 function audio(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{});return ac}
 function tone(f,t0,d,type,g){const a=audio();if(!a||!S.opt.sound)return;const o=a.createOscillator(),v=a.createGain(),t=a.currentTime+t0;o.type=type||'triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.18,t+.02);v.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(v);v.connect(a.destination);o.start(t);o.stop(t+d+.05)}
-const sndHit=()=>{tone(660,0,.14,'square',.07);tone(990,.06,.25)};
-const sndWin=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,i*.12,.32));
-const sndNo=()=>tone(196,0,.3,'sawtooth',.06);
+/* soft Christmas effects: bells + sleigh-bell shimmer, with a little echo */
+let fxBus=null,noiseBuf=null;
+function fx(){const a=audio();if(!a||!S.opt.sound)return null;if(!fxBus){fxBus=a.createGain();fxBus.gain.value=.9;fxBus.connect(a.destination);
+    try{const dl=a.createDelay(1),fb=a.createGain(),wet=a.createGain();dl.delayTime.value=.19;fb.gain.value=.3;wet.gain.value=.25;fxBus.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(a.destination)}catch(e){}
+    noiseBuf=a.createBuffer(1,a.sampleRate,a.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  return a}
+function bell(m,t0,g,len){const a=fx();if(!a)return;const t=a.currentTime+t0,f=440*2**((m-69)/12);
+  for(const[r,k]of[[1,1],[2.01,.32],[3.98,.12],[5.4,.05]]){const o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.value=f*r;
+    v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g*k,t+.006);v.gain.exponentialRampToValueAtTime(.0004,t+len/r**.35);o.connect(v);v.connect(fxBus);o.start(t);o.stop(t+len+.1)}}
+function jingle(t0,dur,g){const a=fx();if(!a)return;const t=a.currentTime+t0,src=a.createBufferSource(),bp=a.createBiquadFilter(),hp=a.createBiquadFilter(),v=a.createGain();
+  src.buffer=noiseBuf;src.loop=true;bp.type='bandpass';bp.frequency.value=6800;bp.Q.value=2.5;hp.type='highpass';hp.frequency.value=4000;
+  v.gain.setValueAtTime(0,t);for(let k=0,x=t;x<t+dur;k++,x+=.07+Math.random()*.03){const p=g*(1-(x-t)/dur)*(k%2?.6:1);v.gain.setValueAtTime(.0001,x);v.gain.linearRampToValueAtTime(p,x+.008);v.gain.exponentialRampToValueAtTime(.0001,x+.06)}
+  src.connect(bp);bp.connect(hp);hp.connect(v);v.connect(fxBus);src.start(t);src.stop(t+dur+.1)}
+const sndHit=()=>{bell(88,0,.16,.9);bell(95,.07,.1,.8);jingle(0,.35,.22)};
+const sndWin=()=>{jingle(0,1.4,.2);[76,80,83,88,92,95,100].forEach((m,i)=>bell(m,.05+i*.11,.12,1.6));bell(88,.95,.1,2.2);bell(92,.95,.07,2.2)};
+const sndNo=()=>{bell(79,0,.09,1.1);bell(74,.18,.08,1.3)};
 document.addEventListener('pointerdown',()=>{audio();if(S.opt.music&&!mus.on)musStart()});
 /* ---------- music (public-domain melodies, synthesized) ---------- */
 const SONGS={
