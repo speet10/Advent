@@ -39,6 +39,20 @@ button:active{transform:translateY(2px);box-shadow:none}
 /* home */
 #v-home{justify-content:center;align-items:center;text-align:center;gap:18px}
 #v-home p{max-width:560px;margin:0;opacity:.9}
+#v-home{background:radial-gradient(75% 70% at 50% 45%,#fff 0,#fff7e8 55%,#f5e1c2 100%);overflow:hidden}
+#v-home h1{position:relative;z-index:1;font-size:clamp(40px,8vw,78px);text-shadow:0 3px 0 #f2c14e,0 0 18px #fff}
+#v-home .menu,#v-home .warn{position:relative;z-index:1}
+#v-home .menu{background:#fffffff2;border:1px solid #f2c14e88;border-radius:22px;padding:12px;box-shadow:0 10px 30px #8e0b2014;width:min(760px,100%)}
+.xmas{position:absolute;inset:0;pointer-events:none;z-index:0}
+.garland{position:absolute;left:0;right:0;top:0;height:clamp(56px,15vh,110px);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 110'><path d='M0 14 Q125 96 250 14' fill='none' stroke='%23175c34' stroke-width='24' stroke-linecap='round'/><path d='M0 14 Q125 96 250 14' fill='none' stroke='%233a9a58' stroke-width='16' stroke-dasharray='3 4'/><line x1='125' y1='56' x2='125' y2='70' stroke='%23a87b1a' stroke-width='2'/><circle cx='125' cy='82' r='13' fill='%23c8102e'/><circle cx='120' cy='77' r='4' fill='%23fff' opacity='.6'/><rect x='120' y='66' width='10' height='6' rx='2' fill='%23f2c14e'/><circle cx='42' cy='40' r='6' fill='%23f2c14e'/><circle cx='84' cy='58' r='6' fill='%23e8743b'/><circle cx='166' cy='58' r='6' fill='%23f2c14e'/><circle cx='208' cy='40' r='6' fill='%23e8743b'/><path d='M0 14 l-16 -10 v20z M0 14 l16 -10 v20z' fill='%23c8102e'/><path d='M250 14 l-16 -10 v20z M250 14 l16 -10 v20z' fill='%23c8102e'/><circle cx='0' cy='14' r='5' fill='%238e0b20'/><circle cx='250' cy='14' r='5' fill='%238e0b20'/></svg>") repeat-x;background-size:auto 100%}
+.tree{position:absolute;left:1.5%;bottom:3%;height:min(74%,560px);width:auto}
+.pile{position:absolute;right:2%;bottom:4%;height:min(32%,230px);width:auto}
+.snowfloor{position:absolute;left:-8%;right:-8%;bottom:-7%;height:17%;background:#fff;border-radius:50% 50% 0 0/100% 100% 0 0;box-shadow:0 -4px 16px #d8c8ab55}
+.snow i{position:absolute;top:-3%;width:var(--z);height:var(--z);border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e3d6c0,0 1px 3px #0001;animation:fall var(--d) linear var(--l) infinite}
+@keyframes fall{to{transform:translate(var(--sx),112vh)}}
+@media (max-height:520px){.tree{height:78%}.pile{height:24%}}
+@media (orientation:portrait){.tree{height:30%;left:2%}.pile{height:13%}}
+.corner{z-index:2;position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom));min-height:40px;padding:8px 16px;font-size:15px}
 .menu button small{display:block;font-size:14px;font-weight:700;margin-top:2px;opacity:.85}
 .menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:min(720px,100%)}
 .menu button{font-size:19px;min-height:64px}
@@ -63,6 +77,12 @@ button:active{transform:translateY(2px);box-shadow:none}
 .res p{margin:0;font-weight:700;font-size:clamp(17px,2.4vw,22px)}
 .stars{width:min(260px,60vw);height:auto}.stars use{fill:#e7dcc6}.stars use.on{fill:var(--gold);stroke:#a87b1a;stroke-width:3}
 .ovl button.dark{background:#2a1a100d;color:var(--ink);border-color:#2a1a1033}
+.lvc{text-align:center;width:min(760px,94vw);max-height:calc(var(--app-h,100dvh) - 24px);overflow:auto}.lvc h2{color:var(--red);text-shadow:none;margin-bottom:12px}
+.lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.lvs button{display:flex;flex-direction:column;gap:2px;align-items:center;min-height:96px;font-size:22px}.lvs button small{display:block;font:700 14px/1.3 Nunito,sans-serif;color:inherit;opacity:.9}
+.lvs button.sel{outline:3px solid var(--gold);outline-offset:2px}
+.who.gone{pointer-events:none}.who.gone svg,.who.gone .plank{opacity:0}.who .plank{transition:opacity .35s}
+@media (max-height:520px){.lvs button{min-height:72px;font-size:19px}}
 .ol{max-height:86vh;overflow:auto;width:min(560px,92vw)}.ol h2{color:var(--red);text-shadow:none}
 .ol ol{padding-left:0;list-style:none;margin:10px 0 16px}.ol li{padding:8px 0;border-bottom:1px solid #2a1a101a;font-weight:700}.ol li b{color:var(--red);display:inline-block;min-width:4.2em}
 button.pill{min-height:0;box-shadow:none;color:var(--ink);font:800 16px Nunito,sans-serif}
@@ -119,6 +139,7 @@ textarea{min-height:120px;user-select:text;-webkit-user-select:text}
 input[type=text]{user-select:text;-webkit-user-select:text}
 .sl{display:grid;grid-template-columns:10em minmax(0,1fr) 4em;gap:10px;align-items:center;font-weight:700}
 .sl input{accent-color:var(--red);width:100%}.sl output{text-align:right;font-variant-numeric:tabular-nums}
+#ownlist{display:grid;gap:6px;margin:6px 0}#ownlist .row{margin:0;justify-content:space-between;border:1px solid #2a1a1022;border-radius:12px;padding:4px 4px 4px 12px}#ownlist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
 #txts{display:grid;gap:10px}.tx{display:grid;gap:4px;font-weight:700;font-size:14px}
 ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 /* calibration */
@@ -141,14 +162,34 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 <video id="vid" playsinline muted autoplay></video>
 
 <div class="view on" id="v-home">
+  <div class="xmas" aria-hidden="true">
+    <div class="garland"></div>
+    <div class="snowfloor"></div>
+    <svg class="tree" viewBox="0 0 200 300"><rect x="88" y="255" width="24" height="35" rx="3" fill="#7a4a22"/>
+      <polygon points="100,26 152,106 48,106" fill="#2f8f4e"/><polygon points="100,26 152,106 100,106" fill="#000" opacity=".08"/>
+      <polygon points="100,68 170,176 30,176" fill="#2a8046"/><polygon points="100,68 170,176 100,176" fill="#000" opacity=".08"/>
+      <polygon points="100,128 190,262 10,262" fill="#236f3c"/><polygon points="100,128 190,262 100,262" fill="#000" opacity=".08"/>
+      <path d="M62 94Q100 110 140 88M42 162Q100 186 160 150M24 246Q100 272 178 232" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="#c8102e"><circle cx="82" cy="82" r="6"/><circle cx="128" cy="140" r="7"/><circle cx="58" cy="200" r="8"/><circle cx="146" cy="214" r="8"/><circle cx="96" cy="236" r="8"/></g>
+      <g fill="#f2c14e"><circle cx="118" cy="66" r="5"/><circle cx="72" cy="146" r="7"/><circle cx="104" cy="186" r="7"/><circle cx="160" cy="250" r="7"/><circle cx="38" cy="252" r="7"/></g>
+      <g fill="#fff" opacity=".7"><circle cx="80" cy="80" r="2"/><circle cx="126" cy="138" r="2"/><circle cx="56" cy="198" r="2.5"/><circle cx="144" cy="212" r="2.5"/><circle cx="94" cy="234" r="2.5"/></g>
+      <path d="M100 2l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#f2c14e" stroke="#d8a32e" stroke-width="2"/></svg>
+    <svg class="pile" viewBox="0 0 240 150">
+      <rect x="10" y="62" width="92" height="84" rx="4" fill="#c8102e"/><rect x="50" y="62" width="12" height="84" fill="#f2c14e"/><rect x="4" y="50" width="104" height="16" rx="4" fill="#e0213f"/><rect x="50" y="50" width="12" height="16" fill="#f2c14e"/>
+      <path d="M56 50q-26-26-32-8q-2 8 32 8q34 0 32-8q-6-18-32 8" fill="#f2c14e"/>
+      <rect x="112" y="92" width="76" height="54" rx="4" fill="#2f8f4e"/><rect x="144" y="92" width="10" height="54" fill="#c8102e"/><rect x="108" y="84" width="84" height="12" rx="3" fill="#3a9a58"/><rect x="144" y="84" width="10" height="12" fill="#c8102e"/>
+      <rect x="130" y="40" width="50" height="44" rx="4" fill="#f2c14e"/><rect x="151" y="40" width="8" height="44" fill="#c8102e"/><rect x="126" y="32" width="58" height="11" rx="3" fill="#f6cf6a"/><path d="M155 32q-14-16-20-6q-1 6 20 6q21 0 20-6q-6-10-20 6" fill="#c8102e"/>
+      <rect x="196" y="110" width="40" height="36" rx="4" fill="#fff4e0"/><rect x="212" y="110" width="8" height="36" fill="#c8102e"/><rect x="193" y="104" width="46" height="9" rx="3" fill="#fffaf2" stroke="#e7d8bd"/></svg>
+    <div class="snow" id="snow"></div>
+  </div>
   <h1 data-t="home">Boldog adventi mókázást Lili!</h1>
   <div class="menu">
-    <button class="gold" data-go="warm"><span data-t="btnWarm">Karácsonyi meló</span><small id="hbest"></small></button>
+    <button class="gold" id="goWarm"><span data-t="btnWarm">Karácsonyi meló</span><small id="hbest"></small></button>
     <button data-go="advent" data-t="btnAdvent">Adventi játék</button>
-    <button class="alt" data-go="calib">Kamera beállítása</button>
-    <button class="alt" data-go="settings">Ajándékok és beállítások</button>
+    <button class="alt" data-go="settings">Beállítások</button>
   </div>
   <div class="warn" id="envwarn" hidden></div>
+  <button class="alt corner" data-go="calib">Kamera</button>
 </div>
 
 <div class="view" id="v-warm">
@@ -160,11 +201,11 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
         <rect x="16" y="116" width="15" height="52" rx="7" fill="#c8102e"/><rect x="89" y="116" width="15" height="52" rx="7" fill="#c8102e"/>
         <circle cx="23" cy="170" r="7" fill="#f6c9a0"/><circle cx="97" cy="170" r="7" fill="#f6c9a0"/>
         <rect x="38" y="172" width="18" height="44" fill="#fff4e0"/><rect x="64" y="172" width="18" height="44" fill="#fff4e0"/>
-        <rect x="34" y="206" width="25" height="24" rx="5" fill="#1b1b1b"/><rect x="61" y="206" width="25" height="24" rx="5" fill="#1b1b1b"/>
+        <rect x="34" y="206" width="25" height="24" rx="5" fill="#b07a45"/><rect x="61" y="206" width="25" height="24" rx="5" fill="#b07a45"/>
         <rect x="30" y="110" width="60" height="64" rx="10" fill="#c8102e"/>
         <path d="M33 114l54 50M87 114l-54 50" stroke="#fff4e0" stroke-width="6"/>
         <circle cx="60" cy="126" r="3.5" fill="#f2c14e"/><circle cx="60" cy="139" r="3.5" fill="#f2c14e"/><circle cx="60" cy="152" r="3.5" fill="#f2c14e"/>
-        <rect x="30" y="160" width="60" height="9" fill="#1b1b1b"/><rect x="54" y="159" width="12" height="11" rx="2" fill="#f2c14e"/>
+        <rect x="30" y="160" width="60" height="9" fill="#c28a4e"/><rect x="54" y="159" width="12" height="11" rx="2" fill="#f2c14e"/>
         <rect x="20" y="108" width="20" height="9" rx="4" fill="#f2c14e"/><rect x="80" y="108" width="20" height="9" rx="4" fill="#f2c14e"/>
         <rect x="36" y="60" width="48" height="50" rx="8" fill="#f6c9a0"/>
         <path d="M40 72h14M66 72h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
@@ -174,7 +215,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
         <path d="M34 98q26 40 52 0v8q-26 30-52 0z" fill="#fff"/>
         <path d="M40 94q20-10 40 0q-6 8-20 5q-14 3-20-5z" fill="#fff"/>
         <rect x="50" y="100" width="20" height="5" rx="2" fill="#8e0b20"/>
-        <rect x="32" y="8" width="56" height="56" rx="6" fill="#1b1b1b"/>
+        <rect x="32" y="8" width="56" height="56" rx="6" fill="#f3a3a8"/><rect x="32" y="8" width="56" height="56" rx="6" fill="url(#hatsh)"/><defs><linearGradient id="hatsh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#c8102e" stop-opacity=".18"/></linearGradient></defs>
         <rect x="32" y="50" width="56" height="10" fill="#f2c14e"/>
         <path d="M60 16l7 14h-14z" fill="#f2c14e"/>
         <path d="M84 12c8-12 22-4 14 10-3-7-8-9-14-6z" fill="#c8102e"/>
@@ -184,15 +225,15 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
         <path d="M104 214q34 4 26-30q-6-20 4-34" stroke="#c9a7a0" stroke-width="5" fill="none" stroke-linecap="round"/>
         <path d="M34 112q36-14 72 0l12 110H22z" fill="#c8102e"/>
         <path d="M34 112q36-14 72 0l-6 10q-30-10-60 0z" fill="#fff4e0"/>
-        <ellipse cx="70" cy="168" rx="30" ry="48" fill="#8f8a84"/>
-        <ellipse cx="70" cy="176" rx="18" ry="32" fill="#e9e1d6"/>
+        <ellipse cx="70" cy="168" rx="30" ry="48" fill="#d3ccc3"/>
+        <ellipse cx="70" cy="176" rx="18" ry="32" fill="#fbf7f1"/>
         <path d="M44 130l52 56" stroke="#f2c14e" stroke-width="7"/>
-        <rect x="50" y="210" width="16" height="18" rx="6" fill="#6f6a65"/><rect x="74" y="210" width="16" height="18" rx="6" fill="#6f6a65"/>
+        <rect x="50" y="210" width="16" height="18" rx="6" fill="#bfb7ad"/><rect x="74" y="210" width="16" height="18" rx="6" fill="#bfb7ad"/>
         <path d="M96 150l30-46" stroke="#d9d4cc" stroke-width="5" stroke-linecap="round"/><path d="M90 154l14 6" stroke="#f2c14e" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="40" cy="58" r="22" fill="#8f8a84"/><circle cx="40" cy="58" r="13" fill="#e8a8a8"/>
-        <circle cx="100" cy="58" r="22" fill="#8f8a84"/><circle cx="100" cy="58" r="13" fill="#e8a8a8"/>
-        <ellipse cx="70" cy="86" rx="32" ry="30" fill="#9b968f"/>
-        <path d="M58 100q12 16 24 0" fill="#e9e1d6"/>
+        <circle cx="40" cy="58" r="22" fill="#d3ccc3"/><circle cx="40" cy="58" r="13" fill="#e8a8a8"/>
+        <circle cx="100" cy="58" r="22" fill="#d3ccc3"/><circle cx="100" cy="58" r="13" fill="#e8a8a8"/>
+        <ellipse cx="70" cy="86" rx="32" ry="30" fill="#e0dad2"/>
+        <path d="M58 100q12 16 24 0" fill="#fbf7f1"/>
         <circle cx="58" cy="80" r="5" fill="#1b1b1b"/><circle cx="82" cy="80" r="5" fill="#1b1b1b"/><circle cx="59.5" cy="78.5" r="1.6" fill="#fff"/><circle cx="83.5" cy="78.5" r="1.6" fill="#fff"/>
         <path d="M54 72l9 3M86 72l-9 3" stroke="#3a2e28" stroke-width="3" stroke-linecap="round"/>
         <ellipse cx="70" cy="96" rx="6" ry="4.5" fill="#e07a7a"/>
@@ -230,9 +271,12 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
   <section>
     <h3>Zene és hangok</h3>
     <label class="chk"><input type="checkbox" id="o-music">Háttérzene</label>
-    <div class="row"><span style="font-weight:700">Dallam:</span><select id="o-song" style="width:auto"><option value="nutcracker">A Diótörő – Cukortündér tánca</option><option value="jingle">Jingle Bells</option><option value="silent">Csendes éj</option><option value="own">Saját zene</option></select></div>
+    <div class="row"><span style="font-weight:700">Kezdő dallam:</span><select id="o-song" style="width:auto"></select></div>
+    <div class="row"><span style="font-weight:700">Egy dal ismétlése:</span><select id="o-reps" style="width:auto"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="5">5×</option><option value="10">10×</option></select><span>utána jön a következő</span></div>
     <div class="sl"><span>Zene hangereje</span><input type="range" id="s-vol" min="0" max="1" step="0.05"><output id="o-vol"></output></div>
-    <div class="row"><label class="btn alt" style="display:inline-flex;align-items:center;background:#2a1a100d;color:var(--ink);box-shadow:none;border:1px solid #2a1a1033">Saját zene feltöltése<input type="file" id="musfile" accept="audio/*" hidden></label><span id="musname"></span></div>
+    <div class="row"><label class="btn alt" style="display:inline-flex;align-items:center;background:#2a1a100d;color:var(--ink);box-shadow:none;border:1px solid #2a1a1033">Saját zene hozzáadása<input type="file" id="musfile" multiple hidden></label></div>
+    <div id="ownlist"></div>
+    <p>Lejátszási sorrend: Diótörő, Jingle Bells, Csendes éj, majd a saját zenéid. A lista végén elölről kezdődik. Feltöltésnél válaszd a „Fájlok kiválasztása” lehetőséget (MP3, M4A, WAV).</p>
     <label class="chk"><input type="checkbox" id="o-sound">Hangeffektek (találat, ajándék)</label>
     <p>A zene az első koppintás után indul. Ha nem hallod, kapcsold ki a telefon néma üzemmódját.</p>
   </section>
@@ -251,7 +295,7 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
     <label class="chk"><input type="checkbox" id="o-shuffle">Számok összekeverve, mint egy igazi naptáron</label>
     <div class="row"><span style="font-weight:700">Karácsonyi meló:</span><select id="o-rounds" style="width:auto"><option value="1">1 kör Diótörő</option><option value="2">2 kör Diótörő</option><option value="3">3 kör Diótörő</option><option value="4">4 kör Diótörő</option></select><span>+ Egérkirály a végén</span></div>
     <div class="row"><span style="font-weight:700">Ajándékkártya bezárása:</span><select id="o-auto" style="width:auto"><option value="0">koppintásra</option><option value="8">8 mp után</option><option value="12">12 mp után</option><option value="20">20 mp után</option></select></div>
-    <div class="row"><button class="alt" id="reshuffle">Számok újrakeverése</button><button class="alt" id="resetWarm">Karácsonyi meló újra</button><button class="alt" id="resetBest">Legjobb eredmény törlése</button><button class="alt" id="resetAdv">Minden ajtó lezárása</button></div>
+    <div class="row"><button class="alt" id="reshuffle">Számok újrakeverése</button><button class="alt" id="resetWarm">Karácsonyi meló újra</button><button class="alt" id="resetBest">Legjobb eredmények törlése</button><button class="alt" id="resetAdv">Minden ajtó lezárása</button></div>
   </section>
   <section>
     <h3>Így állítsd be</h3>
@@ -279,12 +323,13 @@ ol.help{margin:6px 0;padding-left:22px;font-size:15px}ol.help li{margin:4px 0}
 <div id="result" class="ovl" hidden><div class="card res">
   <svg class="stars" viewBox="0 0 330 100" aria-hidden="true"><defs><path id="st" d="M50 6l13 28 30 4-22 21 6 30-27-15-27 15 6-30L7 38l30-4z"/></defs><use href="#st" x="0" class="s1"/><use href="#st" x="115" y="-4" class="s2"/><use href="#st" x="230" class="s3"/></svg>
   <h1 data-t="resTitle">Szép volt!</h1><strong id="rshots"></strong><p id="racc"></p><p id="rbest" class="rb"></p>
-  <div class="row"><button class="alt dark" id="ragain">Még egyszer</button><button class="gold" id="rnext" data-t="next">Jöhet a 24 ajtó</button></div>
+  <div class="row"><button class="alt dark" id="ragain">Még egyszer</button><button class="alt dark" id="rlevel">Másik szint</button><button class="gold" id="rnext" data-t="next">Jöhet a 24 ajtó</button></div>
 </div></div>
+<div id="levels" class="ovl" hidden><div class="card lvc"><h2>Válassz nehézséget</h2><div class="lvs" id="lvBtns"></div><button class="alt dark" id="lvClose">Vissza</button></div></div>
 <div id="olist" class="ovl" hidden><div class="card ol"><h2>Már megvan</h2><ol id="olistItems"></ol><button class="gold" id="olClose">Bezárás</button></div></div>
 <canvas id="confetti"></canvas>
 <div id="toast" hidden></div>
-<button id="fab" aria-label="Menü"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<button id="fab" aria-label="Menü" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2a1a10" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 
 <script>
 {
@@ -294,7 +339,7 @@ setH();addEventListener('resize',setH);addEventListener('orientationchange',()=>
 const LS='advent-celvadaszat-v1';
 const GIFTS=["👵🥇", "🍐🌾", "🌫️☁️", "🌚🌅", "🥇🥜", "👧🥚", "🌚🌅", "🥜💔🩴", "🧣🤎", "🧘‍♀️🥛", "🪵🍊🫖+🍎🫖", "🍫🎅", "🍇🥤🧚📖", "🍑🍺", "🥭🍺", "💆‍♀️🎭", "👁️🖌️🎨", "👁️🖌️🎨", "📕", "📗", "📘", "👧🥚", "👧🥚", "👧🥚"];
 const DEF={gifts:GIFTS.slice(),fixed:Array(24).fill(false),assign:{},best:null,opened:{},warm:[false,false],order:null,
-  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2,draw:true,music:true,song:'nutcracker',songV:2,vol:.35,goal:80,musName:''},txt:{},
+  opt:{daily:false,tap:true,shuffle:true,auto:12,sound:true,rounds:2,draw:true,music:true,song:'nutcracker',songV:2,vol:.35,goal:80,musName:'',reps:10,own:[],level:'easy'},bestBy:{easy:null,med:null,hard:null},txt:{},
   cam:{corners:null,hMin:190,hMax:255,sMin:.4,vMin:.16,minPx:4,persist:350}};
 let S=null;try{S=JSON.parse(localStorage.getItem(LS))}catch(e){}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
@@ -303,7 +348,9 @@ if(!Array.isArray(S.gifts)||S.gifts.length!==24||S.gifts.every(g=>/^\d+\. meglep
 if(!Array.isArray(S.fixed)||S.fixed.length!==24)S.fixed=Array(24).fill(false);
 if(!S.assign||typeof S.assign!=='object')S.assign={};for(const n in S.opened)if(S.assign[n]==null)S.assign[n]=n-1;
 if(!S.txt||typeof S.txt!=='object')S.txt={};
-if(!S.opt.songV){if(S.opt.song!=='own')S.opt.song='nutcracker';S.opt.songV=2}
+if(!S.opt.songV){S.opt.song='nutcracker';S.opt.songV=2}
+if(!Array.isArray(S.opt.own))S.opt.own=[];
+if(!S.bestBy||typeof S.bestBy!=='object')S.bestBy={easy:null,med:null,hard:null};if(S.best&&!S.bestBy.easy){S.bestBy.easy=S.best}if(S.opt.song==='own')S.opt.song='nutcracker';
 const TXT=[['home','Kezdőképernyő felirata','Boldog adventi mókázást Lili!'],['btnWarm','Gyakorló játék neve','Karácsonyi meló'],['btnAdvent','Ajándékos játék gombja','Adventi játék'],['adventTitle','Ajándékos játék címe','Adventi célvadászat'],['kingToast','Amikor jön az Egérkirály','És most a végső cél: az Egérkirály!'],['miss','Mellé lövésnél','Mellé! Próbáld újra.'],['resTitle','Eredmény címe','Szép volt!'],['acc3','Dicséret – cél felett','igazi mesterlövész!'],['acc2','Dicséret – jó','nagyon ügyes!'],['acc1','Dicséret – gyakorló','gyakorlás teszi a mestert!'],['goalText','Cél szövege','Cél: legalább 80% december 24-ig.'],['goalDone','Ha a cél teljesült','A cél teljesítve!'],['next','Továbblépés gomb','Jöhet a 24 ajtó'],['revealHint','Ajándékkártya alatt','Koppints a bezáráshoz'],['finaleTitle','Ha minden ajándék megvan','Minden ajándék megvan!'],['finaleSub','Utolsó üzenet','Boldog karácsonyt!']];
 const T=k=>{const v=S.txt[k];return v!=null&&String(v).trim()!==''?v:(TXT.find(x=>x[0]===k)||['','',''])[2]};
 const applyTexts=()=>$$('[data-t]').forEach(e=>{e.textContent=T(e.dataset.t)});
@@ -352,18 +399,31 @@ function musGain(){const a=audio();if(!a)return null;if(!mus.gain){mus.gain=a.cr
 function musDuck(on){mus.duck=on?.3:1;if(mus.gain&&ac)musGain()}
 function mnote(m,t,d){const f=440*2**((m-69)/12),L=Math.max(.9,d*2);for(const[fr,g]of[[f,.4],[f*2,.09],[f*4,.025]]){const o=ac.createOscillator(),v=ac.createGain();o.type='sine';o.frequency.value=fr;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0006,t+L);o.connect(v);v.connect(mus.gain);o.start(t);o.stop(t+L+.05)}}
 function mpluck(m,t){const f=440*2**((m-69)/12),o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.16,t+.008);v.gain.exponentialRampToValueAtTime(.0006,t+.3);o.connect(v);v.connect(mus.gain);o.start(t);o.stop(t+.35)}
-function musTick(){if(!ac||!mus.on)return;const sg=SONGS[S.opt.song]||SONGS.nutcracker;let k=0;
+function plist(){return[{k:'nutcracker',name:'A Diótörő – Cukortündér tánca'},{k:'jingle',name:'Jingle Bells'},{k:'silent',name:'Csendes éj'}].concat(S.opt.own.map(o=>({k:'own:'+o.id,name:o.name,id:o.id})))}
+function musTick(){if(!ac||!mus.on||!mus.sg)return;const sg=mus.sg;let k=0;
   if(sg.bass){if(mus.bt<ac.currentTime)mus.bt=ac.currentTime+.05;while(mus.bt<ac.currentTime+.7&&k++<20){mpluck(sg.bass[mus.bi++%sg.bass.length],mus.bt);mus.bt+=sg.beat*(sg.bstep||1)}}k=0;
-  while(mus.t<ac.currentTime+.7&&k++<40){if(mus.t<ac.currentTime)mus.t=ac.currentTime+.05;const[m,b]=sg.n[mus.i%sg.n.length];if(m)mnote(m,mus.t,b*sg.beat);mus.t+=b*sg.beat;mus.i++;if(mus.i>=sg.n.length){mus.i=0;if(!sg.bass)mus.t+=sg.beat*3}}}
+  while(mus.t<ac.currentTime+.7&&k++<40){if(mus.t<ac.currentTime)mus.t=ac.currentTime+.05;const[m,b]=sg.n[mus.i];if(m)mnote(m,mus.t,b*sg.beat);mus.t+=b*sg.beat;mus.i++;
+    if(mus.i>=sg.n.length){mus.i=0;mus.t+=sg.bass?0:sg.beat*3;if(songDone())return}}}
+function songDone(){mus.rep++;if(mus.rep>=(+S.opt.reps||10)){musNext();return true}return false}
+function musNext(){if(!mus.on)return;mus.rep=0;mus.track=(mus.track+1)%plist().length;playTrack()}
+function ensureEl(){if(!mus.el){mus.el=new Audio();mus.el.setAttribute('playsinline','');
+    mus.el.addEventListener('ended',()=>{if(!mus.on||!mus.cur||!mus.cur.id)return;if(!songDone()){mus.el.currentTime=0;mus.el.play().catch(()=>musNext())}});
+    mus.el.addEventListener('error',()=>{if(mus.on&&mus.cur&&mus.cur.id){toast('Ezt a zenét nem tudom lejátszani: '+mus.cur.name);musNext()}});
+    try{mus.src=ac.createMediaElementSource(mus.el);mus.src.connect(mus.gain)}catch(e){}}
+  mus.el.loop=false;return mus.el}
+async function playTrack(){const L=plist(),t=L[mus.track%L.length];mus.cur=t;clearInterval(mus.timer);mus.timer=null;if(mus.el)mus.el.pause();
+  if(mus.t<ac.currentTime)mus.t=ac.currentTime+.1;
+  if(t.id){const blob=await idbGet('song:'+t.id);if(!mus.on||mus.cur!==t)return;if(!blob){musNext();return}
+    const el=ensureEl();if(mus.url)URL.revokeObjectURL(mus.url);mus.url=URL.createObjectURL(blob);el.src=mus.url;
+    setTimeout(()=>{if(!mus.on||mus.cur!==t)return;el.play().catch(()=>musNext())},Math.max(0,(mus.t-ac.currentTime)*1000));return}
+  mus.sg=SONGS[t.k]||SONGS.nutcracker;mus.i=0;mus.bi=0;mus.bt=mus.t;mus.timer=setInterval(musTick,120);musTick()}
 async function musStart(){if(!S.opt.music||mus.on)return;const a=audio();if(!a)return;musGain();mus.on=true;
-  if(S.opt.song==='own'){const blob=await idbGet('music');if(!mus.on)return;if(blob){
-    if(!mus.el){mus.el=new Audio();mus.el.loop=true;mus.el.setAttribute('playsinline','');try{mus.src=a.createMediaElementSource(mus.el);mus.src.connect(mus.gain)}catch(e){}}
-    if(mus.url)URL.revokeObjectURL(mus.url);mus.url=URL.createObjectURL(blob);mus.el.src=mus.url;try{await mus.el.play()}catch(e){mus.on=false}return}}
-  mus.i=0;mus.bi=0;mus.t=mus.bt=a.currentTime+.1;clearInterval(mus.timer);mus.timer=setInterval(musTick,120);musTick()}
-function musStop(){mus.on=false;clearInterval(mus.timer);mus.timer=null;if(mus.el)mus.el.pause()}
+  const i=plist().findIndex(t=>t.k===S.opt.song);mus.track=i<0?0:i;mus.rep=0;mus.t=a.currentTime+.1;playTrack()}
+function musStop(){mus.on=false;mus.cur=null;mus.sg=null;clearInterval(mus.timer);mus.timer=null;if(mus.el)mus.el.pause()}
 function musRestart(){musStop();if(S.opt.music)musStart()}
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('advent-celvadaszat',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 async function idbGet(k){try{const d=await idb();return await new Promise(r=>{const q=d.transaction('f').objectStore('f').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}}
+async function idbDel(k){try{const d=await idb();await new Promise(r=>{const t=d.transaction('f','readwrite');t.objectStore('f').delete(k);t.oncomplete=r;t.onerror=r})}catch(e){}}
 async function idbSet(k,v){const d=await idb();return new Promise((r,j)=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,k);t.oncomplete=()=>r();t.onerror=()=>j(t.error)})}
 
 /* ---------- wake lock / fullscreen ---------- */
@@ -391,19 +451,38 @@ function step(){const H=cv.height;cx.clearRect(0,0,cv.width,H);
 
 /* ---------- warmup ---------- */
 const NUT=$('#tpl-nut').innerHTML,KING=$('#tpl-king').innerHTML;
-let W={round:0,phase:'nut',t:[],shots:0,hits:0,busy:false};
-function warmNew(){W={round:1,phase:'nut',t:[],shots:0,hits:0,busy:false};$('#result').hidden=true;placeTargets()}
+const LV={easy:{name:'Könnyű',d:'3 álló Diótörő',n:3,h:.46,hp:.32,kh:.30,sp:0,ksp:0,blink:0},
+  med:{name:'Közepes',d:'4 kisebb, lassan mozgó Diótörő',n:4,h:.34,hp:.24,kh:.22,sp:.035,ksp:.045,blink:0},
+  hard:{name:'Nehéz',d:'6 apró, mozgó és eltűnő Diótörő',n:6,h:.26,hp:.19,kh:.17,sp:.06,ksp:.075,blink:1}};
+let W={round:0,phase:'nut',t:[],shots:0,hits:0,busy:false,level:'easy'};
+function warmNew(){W={round:1,phase:'nut',t:[],shots:0,hits:0,busy:false,level:LV[S.opt.level]?S.opt.level:'easy'};$('#result').hidden=true;placeTargets()}
+let wraf=0,wlast=0;
+function warmAnim(ts){wraf=0;if(view!=='warm'||W.phase==='done')return;const cfg=LV[W.level],dt=Math.min(.05,wlast?(ts-wlast)/1000:0),now=performance.now();wlast=ts;
+  for(const t of W.t){if(t.down)continue;const el=$(`#stage [data-target="${t.id}"]`);if(!el)continue;
+    if(t.vx||t.vy){t.x+=t.vx*dt;t.y+=t.vy*dt;const x1=92-t.w,y1=98-t.h;
+      if(t.x<8){t.x=8;t.vx=Math.abs(t.vx)}if(t.x>x1){t.x=x1;t.vx=-Math.abs(t.vx)}if(t.y<2){t.y=2;t.vy=Math.abs(t.vy)}if(t.y>y1){t.y=y1;t.vy=-Math.abs(t.vy)}
+      el.style.left=t.x+'%';el.style.top=t.y+'%'}
+    if(cfg.blink){if(!t.gone&&now>t.nb){t.gone=true;t.back=now+1400;el.classList.add('gone')}
+      else if(t.gone&&now>t.back){t.gone=false;t.x=8+Math.random()*Math.max(1,84-t.w);t.y=2+Math.random()*Math.max(1,96-t.h);el.style.left=t.x+'%';el.style.top=t.y+'%';el.classList.remove('gone');t.nb=now+2500+Math.random()*3500}}}
+  wraf=requestAnimationFrame(warmAnim)}
+function startAnim(){const c=LV[W.level];wlast=0;if(!wraf&&(c.sp||c.blink))wraf=requestAnimationFrame(warmAnim)}
+function renderLevels(){const cur=LV[S.opt.level]?S.opt.level:'easy';
+  $('#lvBtns').innerHTML=Object.entries(LV).map(([k,c])=>{const b=S.bestBy[k];return `<button class="${k==='easy'?'gold':k==='med'?'':'alt dark'}${k===cur?' sel':''}" data-lv="${k}">${c.name}<small>${c.d}</small><small>${b?`Legjobb: ${Math.round(b.acc*100)}%`:'Még nincs eredmény'}</small></button>`}).join('');
+  $('#levels').hidden=false}
+$('#goWarm').addEventListener('click',renderLevels);
+$('#lvBtns').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;S.opt.level=b.dataset.lv;save();W.round=0;$('#levels').hidden=true;$('#result').hidden=true;homeBest();show('warm')});
+$('#lvClose').addEventListener('click',()=>{$('#levels').hidden=true});
 function placeTargets(){const st=$('#stage'),SW=st.clientWidth||800,SH=st.clientHeight||400,king=W.phase==='king';
-  const h=SH*(king?.3:(SW/SH<1.2?.32:.46)),w=h*(king?.82:.66),n=king?1:3,lo=SW*.09,hi=SW*.91-w,out=[];
+  const cfg=LV[W.level],h=SH*(king?cfg.kh:(SW/SH<1.2?cfg.hp:cfg.h)),w=h*(king?.82:.66),n=king?1:cfg.n,lo=SW*.09,hi=SW*.91-w,out=[],sp=(king?cfg.ksp:cfg.sp)*100,now=performance.now();
   for(let k=0;k<n;k++){let best=null,bd=-1;
     for(let tries=0;tries<80;tries++){const x=lo+Math.random()*Math.max(1,hi-lo),y=SH*.03+Math.random()*Math.max(1,SH*.94-h);
       let d=Infinity;for(const o of out)d=Math.min(d,Math.max(Math.abs(o.x-x)-w,Math.abs(o.y-y)-h));
       if(d>w*.15){best={x,y};break}if(d>bd){bd=d;best={x,y}}}
     out.push(best)}
-  W.t=out.map((o,i)=>({id:king?'k':'n'+i,x:o.x/SW*100,y:o.y/SH*100,h:h/SH*100,down:false}));
+  W.t=out.map((o,i)=>{const a=Math.random()*Math.PI*2;return{id:king?'k':'n'+i,x:o.x/SW*100,y:o.y/SH*100,h:h/SH*100,w:w/SW*100,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*SW/SH,nb:now+2000+Math.random()*3500,down:false}});
   st.innerHTML=W.t.map(t=>`<div class="who${king?' king':''}" data-target="${t.id}" style="left:${t.x}%;top:${t.y}%;height:${t.h}%;aspect-ratio:${(w/h).toFixed(3)}">${king?KING:NUT}<i class="plank"></i><div class="ok">Talált!</div></div>`).join('');
-  relearn();warmBar()}
-function warmBar(){$('#wround').textContent=W.phase==='king'?'Végső cél: Egérkirály':`Diótörők – ${W.round}. kör / ${S.opt.rounds}`;$('#wcount').textContent=`Lövés: ${W.shots} · Talált: ${W.hits}`}
+  relearn();warmBar();startAnim()}
+function warmBar(){$('#wround').textContent=`${LV[W.level].name} · `+(W.phase==='king'?'Végső cél: Egérkirály':`${W.round}. kör / ${S.opt.rounds}`);$('#wcount').textContent=`Lövés: ${W.shots} · Talált: ${W.hits}`}
 function renderWarm(){if(!W.round||W.phase==='done')warmNew();else placeTargets()}
 function warmShot(id){W.shots++;
   const t=id&&W.t.find(t=>t.id===id);
@@ -417,14 +496,16 @@ function warmResult(){const G=S.opt.goal/100,acc=W.shots?W.hits/W.shots:0,stars=
   $('#rshots').textContent=`${W.shots} lövésből ${W.hits} talált`;
   $('#racc').textContent=`Pontosság: ${Math.round(acc*100)}% – ${T(stars===3?'acc3':stars===2?'acc2':'acc1')}`;
   $$('.stars use').forEach((u,i)=>u.classList.toggle('on',i<stars));
-    const rec=!S.best||acc>S.best.acc||(acc===S.best.acc&&W.hits>S.best.hits);if(rec&&W.shots){S.best={acc,hits:W.hits,shots:W.shots,at:Date.now()};save()}
-  $('#rbest').textContent=(rec&&W.shots?'Új rekord! ':`Legjobb: ${Math.round(S.best.acc*100)}% · `)+(S.best&&S.best.acc>=G?T('goalDone'):T('goalText'));
+  const B=S.bestBy[W.level],rec=!B||acc>B.acc||(acc===B.acc&&W.hits>B.hits);if(rec&&W.shots){S.bestBy[W.level]={acc,hits:W.hits,shots:W.shots,at:Date.now()};save()}
+  const NB=S.bestBy[W.level];$('#rbest').textContent=`${LV[W.level].name} szint · `+(rec&&W.shots?'Új rekord! ':NB?`Legjobb: ${Math.round(NB.acc*100)}% · `:'')+(NB&&NB.acc>=G?T('goalDone'):T('goalText'));
   homeBest();$('#result').hidden=false;relearn();sndWin();confetti()}
-function homeBest(){const b=S.best,e=$('#hbest');if(!e)return;e.textContent=b?`Legjobb: ${Math.round(b.acc*100)}% (${b.hits}/${b.shots} talált) · ${b.acc>=S.opt.goal/100?T('goalDone'):T('goalText')}`:T('goalText')}
+function homeBest(){const lv=LV[S.opt.level]?S.opt.level:'easy',b=S.bestBy[lv],e=$('#hbest');if(!e)return;e.textContent=`${LV[lv].name}: `+(b?`legjobb ${Math.round(b.acc*100)}% · ${b.acc>=S.opt.goal/100?T('goalDone'):T('goalText')}`:T('goalText'))}
 applyTexts();homeBest();
-$('#resetBest').addEventListener('click',()=>{S.best=null;save();homeBest();toast('Legjobb eredmény törölve.')});
+$('#snow').innerHTML=Array.from({length:34},()=>`<i style="left:${(Math.random()*100).toFixed(1)}%;--z:${(4+Math.random()*8).toFixed(1)}px;--d:${(7+Math.random()*9).toFixed(1)}s;--l:-${(Math.random()*16).toFixed(1)}s;--sx:${(Math.random()*60-30).toFixed(0)}px"></i>`).join('');
+$('#resetBest').addEventListener('click',()=>{S.bestBy={easy:null,med:null,hard:null};S.best=null;save();homeBest();toast('Legjobb eredmény törölve.')});
 $('#wreset').addEventListener('click',warmNew);
 $('#ragain').addEventListener('click',warmNew);
+$('#rlevel').addEventListener('click',()=>{$('#result').hidden=true;renderLevels()});
 $('#rnext').addEventListener('click',()=>{$('#result').hidden=true;show('advent')});
 
 
@@ -463,7 +544,7 @@ $('#reveal').addEventListener('click',()=>{if(Date.now()-revAt>700)closeReveal()
 function hitAt(x,y,src){
   if(view!=='warm'&&view!=='advent')return;
   spark(x,y);
-  if(!$('#reveal').hidden||!$('#result').hidden||!$('#olist').hidden)return;
+  if(!$('#reveal').hidden||!$('#result').hidden||!$('#olist').hidden||!$('#levels').hidden)return;
   const el=document.elementFromPoint(x,y),t=el&&el.closest('[data-target]'),id=t?t.dataset.target:null;
   if(view==='warm'){if(!warmShot(id)&&!id&&src==='cam')toast(T('miss'));return}
   if(!t){if(src==='cam')toast(T('miss'));return}
@@ -608,7 +689,8 @@ function renderSettings(){camUI();
   const used=new Set(Object.values(S.assign).map(Number));
   $('#gifts').innerHTML=S.gifts.map((g,i)=>`<div class="gr" data-i="${i}"><span class="hd" aria-label="Húzd a sorrendhez"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="7" cy="5" r="1.7"/><circle cx="13" cy="5" r="1.7"/><circle cx="7" cy="10" r="1.7"/><circle cx="13" cy="10" r="1.7"/><circle cx="7" cy="15" r="1.7"/><circle cx="13" cy="15" r="1.7"/></svg></span><span class="no">${i+1}.</span><input type="text" data-i="${i}" class="${used.has(i)?'done':''}" value="${esc(g)}"><label class="fx"><input type="checkbox" data-f="${i}"${S.fixed[i]?' checked':''}>fix</label></div>`).join('');
   $('#txts').innerHTML=TXT.map(([k,l])=>`<label class="tx"><span>${l}</span><input type="text" data-tk="${k}" value="${esc(T(k))}"></label>`).join('');
-  $('#o-song').value=S.opt.song;$('#o-goal').value=S.opt.goal;$('#s-vol').value=S.opt.vol;$('#o-vol').textContent=Math.round(S.opt.vol*100)+'%';$('#musname').textContent=S.opt.musName?`Feltöltve: ${S.opt.musName}`:'';
+  $('#o-song').innerHTML=plist().map(t=>`<option value="${esc(t.k)}">${esc(t.name)}</option>`).join('');$('#o-song').value=plist().some(t=>t.k===S.opt.song)?S.opt.song:'nutcracker';$('#o-reps').value=String(S.opt.reps);
+  $('#ownlist').innerHTML=S.opt.own.map(o=>`<div class="row"><span>${esc(o.name)}</span><button class="alt" data-del="${esc(o.id)}">Törlés</button></div>`).join('');$('#o-goal').value=S.opt.goal;$('#s-vol').value=S.opt.vol;$('#o-vol').textContent=Math.round(S.opt.vol*100)+'%';
   ['daily','tap','shuffle','sound','draw','music'].forEach(k=>{$('#o-'+k).checked=!!S.opt[k]});$('#o-auto').value=String(S.opt.auto);$('#o-rounds').value=String(S.opt.rounds)}
 $('#gifts').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){S.gifts[+i]=e.target.value;save()}});
 let drag=null;
@@ -631,10 +713,16 @@ function dragEnd(){if(!drag)return;const P=drag.row.parentNode,order=[...P.child
 gbox.addEventListener('pointerup',dragEnd);gbox.addEventListener('pointercancel',dragEnd);
 $('#gifts').addEventListener('change',e=>{const f=e.target.dataset.f;if(f!=null){S.fixed[+f]=e.target.checked;save()}});
 ['daily','tap','shuffle','sound','draw','music'].forEach(k=>$('#o-'+k).addEventListener('change',e=>{S.opt[k]=e.target.checked;save();if(k==='music')musRestart()}));
-$('#o-song').addEventListener('change',e=>{S.opt.song=e.target.value;save();if(S.opt.song==='own'&&!S.opt.musName)toast('Előbb tölts fel egy zenét – addig a Diótörő szól.');musRestart()});
+$('#o-song').addEventListener('change',e=>{S.opt.song=e.target.value;save();musRestart()});
+$('#o-reps').addEventListener('change',e=>{S.opt.reps=+e.target.value;save()});
+$('#ownlist').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del;await idbDel('song:'+id);S.opt.own=S.opt.own.filter(o=>o.id!==id);if(S.opt.song==='own:'+id)S.opt.song='nutcracker';save();renderSettings();musRestart();toast('Zene törölve.')});
 $('#s-vol').addEventListener('input',e=>{S.opt.vol=+e.target.value;$('#o-vol').textContent=Math.round(S.opt.vol*100)+'%';save();if(mus.gain)musGain()});
 $('#o-goal').addEventListener('change',e=>{S.opt.goal=Math.min(100,Math.max(10,+e.target.value||80));e.target.value=S.opt.goal;save();homeBest()});
-$('#musfile').addEventListener('change',async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{await idbSet('music',f);S.opt.musName=f.name;S.opt.song='own';S.opt.music=true;save();renderSettings();musRestart();toast('Saját zene elmentve.')}catch(err){toast('Nem sikerült elmenteni a zenét (lehet, hogy túl nagy).')}e.target.value=''});
+$('#musfile').addEventListener('change',async e=>{const fs=[...(e.target.files||[])];e.target.value='';let ok=0,first=null;
+  for(const f of fs){if(!(/^(audio|video)\//.test(f.type)||/\.(mp3|m4a|aac|wav|flac|ogg|opus|mp4|mov)$/i.test(f.name))){toast('Ez nem zenefájl: '+f.name);continue}
+    const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{await idbSet('song:'+id,f);S.opt.own.push({id,name:f.name.replace(/\.[^.]+$/,'')});ok++;if(!first)first=id}catch(err){toast('Nem sikerült elmenteni (lehet, hogy túl nagy): '+f.name)}}
+  if(ok){S.opt.song='own:'+first;S.opt.music=true;save();renderSettings();musRestart();toast(ok>1?`${ok} zene hozzáadva.`:'Zene hozzáadva – most ez szól.')}});
+(async()=>{if(S.opt.musName&&!S.opt.own.length){const b=await idbGet('music');if(b){const id='m'+Date.now().toString(36);try{await idbSet('song:'+id,b);S.opt.own.push({id,name:S.opt.musName.replace(/\.[^.]+$/,'')});await idbDel('music')}catch(e){}}S.opt.musName='';save()}})();
 $('#txts').addEventListener('input',e=>{const k=e.target.dataset.tk;if(!k)return;S.txt[k]=e.target.value;save();applyTexts();homeBest()});
 $('#txtReset').addEventListener('click',()=>{S.txt={};save();renderSettings();applyTexts();homeBest();toast('Eredeti szövegek visszaállítva.')});
 $('#o-auto').addEventListener('change',e=>{S.opt.auto=+e.target.value;save()});
