@@ -62,7 +62,7 @@ button:active{transform:translateY(2px);box-shadow:none}
 .stage::before,.stage::after{content:"";position:absolute;top:0;bottom:0;width:8%;z-index:1;background:repeating-linear-gradient(90deg,var(--red) 0 14px,var(--red2) 14px 22px);border-radius:0 0 50% 0;pointer-events:none}
 .stage::before{left:0}.stage::after{right:0;transform:scaleX(-1)}
 .who{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;animation:pop .45s cubic-bezier(.3,1.5,.6,1) both}
-.who svg{flex:1;min-height:0;height:100%;width:auto;transform-origin:50% 96%;transition:transform .6s cubic-bezier(.5,-0.4,.6,1.4),opacity .6s}
+.who svg{flex:1;min-height:0;height:100%;width:auto;transform-origin:50% 96%;transition:transform .6s cubic-bezier(.5,-0.4,.6,1.4),opacity var(--fade,.6s) ease-in-out}
 .who .plank{display:block;width:100%;height:12px;flex:none;border-radius:6px;background:linear-gradient(#8a5a2e,#5a3a1e);box-shadow:0 5px 8px #0003}
 .who.down svg{transform:rotate(-84deg);opacity:.35}
 .who .ok{position:absolute;top:22%;left:50%;transform:translateX(-50%) rotate(-8deg);background:var(--gold);color:var(--ink);font-weight:900;padding:4px 12px;border-radius:10px;display:none;font-size:clamp(16px,2.6vw,26px);white-space:nowrap}
@@ -81,7 +81,7 @@ button:active{transform:translateY(2px);box-shadow:none}
 .lvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
 .lvs button{display:flex;flex-direction:column;gap:2px;align-items:center;min-height:96px;font-size:22px}.lvs button small{display:block;font:700 14px/1.3 Nunito,sans-serif;color:inherit;opacity:.9}
 .lvs button.sel{outline:3px solid var(--gold);outline-offset:2px}
-.who.gone{pointer-events:none}.who.gone svg,.who.gone .plank{opacity:0}.who .plank{transition:opacity .35s}
+.who.gone{pointer-events:none}.who.fade svg,.who.fade .plank{opacity:0}.who .plank{transition:opacity var(--fade,.35s) ease-in-out}
 @media (max-height:520px){.lvs button{min-height:72px;font-size:19px}}
 .ol{max-height:86vh;overflow:auto;width:min(560px,92vw)}.ol h2{color:var(--red);text-shadow:none}
 .ol ol{padding-left:0;list-style:none;margin:10px 0 16px}.ol li{padding:8px 0;border-bottom:1px solid #2a1a101a;font-weight:700}.ol li b{color:var(--red);display:inline-block;min-width:4.2em}
@@ -466,9 +466,9 @@ function step(){const H=cv.height;cx.clearRect(0,0,cv.width,H);
 
 /* ---------- warmup ---------- */
 const NUT=$('#tpl-nut').innerHTML,KING=$('#tpl-king').innerHTML;
-const LV={easy:{name:'Könnyű',d:'3 álló Diótörő',n:3,h:.46,hp:.32,kh:.30,sp:0,ksp:0,blink:0},
-  med:{name:'Közepes',d:'4 kisebb, lassan mozgó Diótörő',n:4,h:.34,hp:.24,kh:.22,sp:.035,ksp:.045,blink:0},
-  hard:{name:'Nehéz',d:'6 apró, mozgó és eltűnő Diótörő',n:6,h:.26,hp:.19,kh:.17,sp:.06,ksp:.075,blink:1}};
+const LV={easy:{name:'Könnyű',d:'3 nagy, álló Diótörő',n:3,h:.5,hp:.35,kh:.32,sp:0,ksp:0,blink:0},
+  med:{name:'Közepes',d:'4 Diótörő, nagyon lassan mozognak',n:4,h:.43,hp:.3,kh:.28,sp:.022,ksp:.028,blink:0},
+  hard:{name:'Nehéz',d:'4 Diótörő, lassan mozognak és lassan eltűnnek',n:4,h:.41,hp:.29,kh:.26,sp:.022,ksp:.028,blink:1,fade:2000,hide:1500,every:[6500,9500]}};
 let W={round:0,phase:'nut',t:[],shots:0,hits:0,busy:false,level:'easy'};
 function warmNew(){W={round:1,phase:'nut',t:[],shots:0,hits:0,busy:false,level:LV[S.opt.level]?S.opt.level:'easy'};$('#result').hidden=true;placeTargets()}
 let wraf=0,wlast=0;
@@ -477,8 +477,10 @@ function warmAnim(ts){wraf=0;if(view!=='warm'||W.phase==='done')return;const cfg
     if(t.vx||t.vy){t.x+=t.vx*dt;t.y+=t.vy*dt;const x1=92-t.w,y1=98-t.h;
       if(t.x<8){t.x=8;t.vx=Math.abs(t.vx)}if(t.x>x1){t.x=x1;t.vx=-Math.abs(t.vx)}if(t.y<2){t.y=2;t.vy=Math.abs(t.vy)}if(t.y>y1){t.y=y1;t.vy=-Math.abs(t.vy)}
       el.style.left=t.x+'%';el.style.top=t.y+'%'}
-    if(cfg.blink){if(!t.gone&&now>t.nb){t.gone=true;t.back=now+1400;el.classList.add('gone')}
-      else if(t.gone&&now>t.back){t.gone=false;t.x=8+Math.random()*Math.max(1,84-t.w);t.y=2+Math.random()*Math.max(1,96-t.h);el.style.left=t.x+'%';el.style.top=t.y+'%';el.classList.remove('gone');t.nb=now+2500+Math.random()*3500}}}
+    if(cfg.blink){const st=t.bs||0;
+      if(st===0&&now>t.nb){t.bs=1;t.bt=now+cfg.fade;el.classList.add('fade')}
+      else if(st===1&&now>t.bt){t.bs=2;t.bt=now+cfg.hide;el.classList.add('gone')}
+      else if(st===2&&now>t.bt){t.bs=0;t.x=8+Math.random()*Math.max(1,84-t.w);t.y=2+Math.random()*Math.max(1,96-t.h);el.style.left=t.x+'%';el.style.top=t.y+'%';el.classList.remove('gone','fade');t.nb=now+cfg.fade+cfg.every[0]+Math.random()*(cfg.every[1]-cfg.every[0])}}}
   wraf=requestAnimationFrame(warmAnim)}
 function startAnim(){const c=LV[W.level];wlast=0;if(!wraf&&(c.sp||c.blink))wraf=requestAnimationFrame(warmAnim)}
 function renderLevels(){const cur=LV[S.opt.level]?S.opt.level:'easy';
@@ -494,9 +496,9 @@ function placeTargets(){const st=$('#stage'),SW=st.clientWidth||800,SH=st.client
       let d=Infinity;for(const o of out)d=Math.min(d,Math.max(Math.abs(o.x-x)-w,Math.abs(o.y-y)-h));
       if(d>w*.15){best={x,y};break}if(d>bd){bd=d;best={x,y}}}
     out.push(best)}
-  W.t=out.map((o,i)=>{const a=Math.random()*Math.PI*2;return{id:king?'k':'n'+i,x:o.x/SW*100,y:o.y/SH*100,h:h/SH*100,w:w/SW*100,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*SW/SH,nb:now+2000+Math.random()*3500,down:false}});
+  W.t=out.map((o,i)=>{const a=Math.random()*Math.PI*2;return{id:king?'k':'n'+i,x:o.x/SW*100,y:o.y/SH*100,h:h/SH*100,w:w/SW*100,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp*SW/SH,nb:now+(cfg.every?cfg.every[0]*.5+Math.random()*cfg.every[0]:0),bs:0,down:false}});
   st.innerHTML=W.t.map(t=>`<div class="who${king?' king':''}" data-target="${t.id}" style="left:${t.x}%;top:${t.y}%;height:${t.h}%;aspect-ratio:${(w/h).toFixed(3)}">${king?KING:NUT}<i class="plank"></i><div class="ok">Talált!</div></div>`).join('');
-  relearn();warmBar();startAnim()}
+  st.style.setProperty('--fade',(cfg.fade||600)+'ms');relearn();warmBar();startAnim()}
 function warmBar(){$('#wround').textContent=`${LV[W.level].name} · `+(W.phase==='king'?'Végső cél: Egérkirály':`${W.round}. kör / ${S.opt.rounds}`);$('#wcount').textContent=`Lövés: ${W.shots} · Talált: ${W.hits}`}
 function renderWarm(){if(!W.round||W.phase==='done')warmNew();else placeTargets()}
 function warmShot(id){W.shots++;
